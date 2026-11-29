@@ -71,3 +71,8 @@ trends:
 evidence:                         # 「データ上の根拠が薄い」の判定
   max_overseas_share: 0.6         # 近5走のうち海外・地方の割合がこれ以上
   max_missing_components: 2       # データなしの要素がこれ以上
+
+auto:                             # 段階6 自動実行（GitHub Actions が10分おきに呼ぶ）
+  race_nos: [11, 12]              # 評価するレース番号
+  venues: []                      # 空なら全競馬場。例: [東京, 京都]
+  window_minutes: [5, 30]         # 発走のこの分数前の間に1回評価する（オッズは30分以内が条件）

@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_call:          # 自動実行（auto.yml）がデータを更新したあとに呼ぶ
 
 permissions:
   contents: read
@@ -19,6 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main       # 自動実行が直前に push した最新のデータで作る
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"

@@ -23,8 +23,12 @@ def main() -> None:
     bt.add_argument("--race", nargs="*", type=int, default=[11])
     bt.add_argument("--no-trends", action="store_true")
     bt.add_argument("--report", action="store_true")
-    st = sub.add_parser("settle", help="評価済みレースの結果を取り込み、記録と回収率を更新")
+    st = sub.add_parser("settle", help="評価済みレースの結果を取り込み、記録と回収率を更新（記録済みのレースは飛ばす）")
     st.add_argument("--date", required=True, help="YYYY-MM-DD")
+    au = sub.add_parser("auto", help="自動実行：発走前の対象レースを評価（--settle で結果の取り込み）")
+    au.add_argument("--settle", action="store_true")
+    au.add_argument("--date", help="--settle の対象日 YYYY-MM-DD（省略時は今日）")
+    au.add_argument("--dry-run", action="store_true", help="評価せず、対象レースだけ表示")
     sub.add_parser("site", help="スマホ用の画面（静的HTML）を site/ に書き出す")
     a = ap.parse_args()
 
@@ -35,24 +39,20 @@ def main() -> None:
         return
 
     if a.cmd == "settle":
-        import glob, json
+        import json
         from . import records
-        from .config import DATA_DIR
-        from .sources import netkeiba_fetch as nf, netkeiba_parse as npz
-        latest = {}
-        for f in sorted(glob.glob(str(DATA_DIR / "evaluations" / a.date / "*.json"))):
-            latest[f.split("/")[-1].split("_")[0]] = f      # レースごとに最後の評価（発走前の最終判断）を採用
-        for rid, f in latest.items():
-            ev = json.load(open(f, encoding="utf-8"))
-            res = npz.parse_result(nf.fetch_result(rid))
-            if not res.get("available"):
-                print(f"{rid}: 結果ページ未公開（後で再実行）")
-                continue
-            rec = records.settle(ev, res)
-            records.append(rec)
-            print(f"{rec['race']}: {rec['verdict']} 本命{rec['honmei']}→{rec['honmei_finish']}着 "
-                  f"勝ち馬{rec['winner']}({rec['winner_popularity']}人気) 賭け{rec['stake']}円 払戻{rec['payout']}円")
+        from .auto import settle_day
+        settle_day(a.date)
         print(json.dumps(records.summary(records.load()), ensure_ascii=False))
+        return
+
+    if a.cmd == "auto":
+        from .auto import run, settle_day
+        from .models import now_jst
+        if a.settle:
+            settle_day(a.date or now_jst().strftime("%Y-%m-%d"))
+        else:
+            run(dry_run=a.dry_run)
         return
 
     if a.cmd == "backtest":

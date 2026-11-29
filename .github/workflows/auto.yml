@@ -1,0 +1,80 @@
+name: 自動実行
+
+on:
+  schedule:
+    - cron: "*/10 0-7 * * *"   # 日本時間 9:00〜16:59、10分おき：発走5〜30分前の対象レースを評価
+    - cron: "43 8 * * *"       # 日本時間 17:43：その日の結果を取り込む
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "evaluate（発走前の評価）/ settle（結果の取り込み）/ dry-run（対象レースの表示だけ）"
+        default: dry-run
+        type: choice
+        options: [evaluate, settle, dry-run]
+      date:
+        description: "settle の対象日 YYYY-MM-DD（空なら今日）"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      # 取得した生HTML（戦歴・血統など）を次の実行でも使い、netkeiba への再取得を減らす
+      - uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+      - name: 実行
+        env:
+          MODE: ${{ github.event_name == 'schedule' && (github.event.schedule == '43 8 * * *' && 'settle' || 'evaluate') || inputs.mode }}
+          DATE: ${{ inputs.date }}
+        run: |
+          case "$MODE" in
+            settle)  python -m anascope auto --settle ${DATE:+--date "$DATE"} ;;
+            dry-run) python -m anascope auto --dry-run ;;
+            *)       python -m anascope auto ;;
+          esac
+      - name: データを保存
+        id: commit
+        run: |
+          git add data/evaluations data/snapshots data/records
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "自動実行: $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M')"
+          ok=0
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then ok=1; break; fi
+            sleep 5
+          done
+          [ "$ok" = 1 ] || exit 1
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: run
+    if: needs.run.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

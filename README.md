@@ -10,6 +10,7 @@ python -m anascope evaluate 202605050812                              # 手順1�
 python -m anascope settle --date 2026-11-29                           # 結果を取り込み、記録と回収率を更新
 python -m anascope backtest --report                                  # 終了済みレースの検証結果
 python -m anascope site                                               # スマホ画面を site/ に書き出す
+python -m anascope auto --dry-run                                     # 自動実行で今評価されるレースを表示
 python -m pytest -q                                                    # テスト
 ```
 
@@ -20,7 +21,7 @@ python -m pytest -q                                                    # テス�
 - [x] 段階3 予想手順（能力評価・枠・血統・バイアス・展開・印・買い目）
 - [x] 段階4 記録と成績（精算・回収率・バックテスト）
 - [x] 段階5 スマホ画面（成績・レース一覧・レース詳細。GitHub Pages で公開）
-- [ ] 段階6 自動実行
+- [x] 段階6 自動実行（GitHub Actions：発走前に評価 → 夕方に結果取り込み → 画面を更新）
 - [ ] 段階7 ルール追加
 - [ ] 段階8 発信
 
@@ -34,3 +35,18 @@ python -m pytest -q                                                    # テス�
 `main` に push すると GitHub Actions がテスト → 画面の書き出し → GitHub Pages への公開まで行う。
 初回だけ GitHub のリポジトリ設定で **Settings → Pages → Source を「GitHub Actions」** にしておく。
 公開先：https://kouske0517-alt.github.io/ana-score/
+
+## 自動実行
+
+`.github/workflows/auto.yml` が GitHub 上で自動的に動く（PCを開いていなくてよい）。
+
+| いつ（日本時間） | 何をする |
+|---|---|
+| 9:00〜16:59 の10分おき | 発走5〜30分前の対象レース（既定は各場の11R・12R）を評価して保存 |
+| 17:43 | その日に評価したレースの結果・払戻を取り込み、回収率を更新 |
+
+データが増えたら自動でコミットし、スマホ画面も作り直す。開催のない日は出馬表一覧を見るだけで終わる。
+対象レース・時間帯は `config/rules.yaml` の `auto` で変更できる。
+手動で動かすときは GitHub の **Actions → 自動実行 → Run workflow**（`dry-run` なら評価せず対象レースの表示だけ）。
+
+GitHub の定期実行は混雑時に数分〜十数分遅れることがある。そのため評価の時間帯を25分と広めに取っている。
