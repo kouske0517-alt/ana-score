@@ -4,6 +4,7 @@
 仕様は [docs/spec.md](docs/spec.md)、数値パラメータは [config/rules.yaml](config/rules.yaml)。
 
 ```bash
+pip install -r requirements.txt                                       # 初回のみ
 python -m anascope collect --date 20261129 --venue 東京 --race 11 12   # 取得＋品質チェック
 python -m anascope evaluate 202605050812                              # 手順1〜8で1レースを評価してレポート
 python -m anascope settle --date 2026-11-29                           # 結果を取り込み、記録と回収率を更新
