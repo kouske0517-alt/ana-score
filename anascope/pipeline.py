@@ -15,7 +15,8 @@ from .horse_eval import (bias_fit, blood_score, course_aptitude, form_score, fra
                          overseas_share, winless)
 from .models import now_jst
 from .pace import judge_pace, running_style, style_fit
-from .probability import apply_longshot_cap, buy_line, expected_value, place_probs, win_probs_from_scores
+from .probability import (apply_longshot_cap, blend_with_market, blended_buy_line, buy_line, expected_value,
+                          place_probs, win_probs_from_scores)
 from .quality import check_quality
 from .sources import netkeiba_fetch as nf
 from .sources import netkeiba_parse as npz
@@ -147,7 +148,10 @@ def evaluate_race(race_id: str, at: datetime | None = None, with_trends: bool = 
     gr = cfg["ability"]["grades"]
     for r in rows:
         r["grade"] = "S" if r["score"] >= gr["S"] else "A" if r["score"] >= gr["A"] else "B" if r["score"] >= gr["B"] else "C"
-    win = win_probs_from_scores({r["umaban"]: r["score"] for r in rows}, cfg["probability"]["softmax_temperature"])
+    ability_win = win_probs_from_scores({r["umaban"]: r["score"] for r in rows}, cfg["probability"]["softmax_temperature"])
+    mb = cfg["probability"].get("market_blend") or {}
+    blended = bool(mb.get("enabled")) and all(odds.win.get(r["umaban"]) for r in rows)
+    win = blend_with_market(ability_win, odds.win, mb["model_weight"]) if blended else ability_win
     ls = cfg["probability"]["longshot"]
     capped = {r["umaban"] for r in rows
               if (odds.popularity.get(r["umaban"]) or 0) >= ls["min_popularity"]
@@ -160,8 +164,11 @@ def evaluate_race(race_id: str, at: datetime | None = None, with_trends: bool = 
         o = odds.win.get(u)
         r.update(win_prob=win[u], place_prob=plc[u], win_odds=o, popularity=odds.popularity.get(u),
                  ev=round(expected_value(win[u], o), 3) if o else None,
-                 buy_line=round(buy_line(win[u], thr), 1), longshot_capped=u in capped)
-    log.append({"step": 7, "name": "各馬の評価", "sum_win": round(sum(win.values()), 6),
+                 ability_win_prob=ability_win[u],
+                 buy_line=round(blended_buy_line(u, ability_win, odds.win, mb["model_weight"], thr)
+                                if blended and u not in capped else buy_line(win[u], thr), 1),
+                 longshot_capped=u in capped)
+    log.append({"step": 7, "name": "各馬の評価", "market_blend": blended, "sum_win": round(sum(win.values()), 6),
                 "sum_place": round(sum(plc.values()), 6), "capped": sorted(capped)})
 
     # ---- 手順8 印と買い方 --------------------------------------------------
@@ -185,7 +192,8 @@ def evaluate_race(race_id: str, at: datetime | None = None, with_trends: bool = 
     for r in rows:
         r["mark"] = marks.get(r["umaban"], "")
 
-    fav_odds = min((v for v in odds.win.values() if v), default=None)
+    # 取消・除外馬は API が負値や 999.9 を返すので、出走馬の正のオッズだけで見る
+    fav_odds = min((odds.win[r["umaban"]] for r in rows if (odds.win.get(r["umaban"]) or 0) > 0), default=None)
     up, up_notes = upset_index(trends, n, fav_odds)
     ev_set = ev_horses or []
     bias_part = max((r["components"]["bias"] if r["components"]["bias"] is not None else 0.4) for r in ev_set) if ev_set else 0.4

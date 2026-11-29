@@ -72,3 +72,30 @@ def buy_line(win_prob: float, threshold: float) -> float:
 
 def is_buy(win_prob: float, win_odds: float, threshold: float) -> bool:
     return expected_value(win_prob, win_odds) > threshold + 1e-12
+
+
+def blend_with_market(model: Mapping[Key, float], win_odds: Mapping[Key, float], model_weight: float
+                      ) -> dict[Key, float]:
+    """期待値計算用の勝率：p ∝ (1/単勝オッズ) × (能力由来の勝率)^model_weight。合計1.0。
+
+    能力評価（スコア・S〜C）はオッズと切り離したまま。オッズを使うのはこの最終の勝率だけ。
+    オッズの無い馬がいれば市場比率が作れないので、能力由来の勝率をそのまま返す。
+    """
+    if any(not win_odds.get(k) for k in model):
+        return dict(model)
+    w = {k: (1.0 / win_odds[k]) * max(model[k], 1e-12) ** model_weight for k in model}
+    z = sum(w.values())
+    return {k: v / z for k, v in w.items()}
+
+
+def blended_buy_line(key: Key, model: Mapping[Key, float], win_odds: Mapping[Key, float],
+                     model_weight: float, threshold: float) -> float:
+    """ブレンド勝率で期待値が threshold を超える単勝オッズ（他馬のオッズは今のまま）。
+
+    EV(o) = s^b / (s^b / o + W_rest) は o とともに増え、上限 s^b / W_rest。
+    上限が threshold 以下なら、どの倍率でも買いにならない（inf）。
+    """
+    sb = max(model[key], 1e-12) ** model_weight
+    w_rest = sum((1.0 / win_odds[k]) * max(model[k], 1e-12) ** model_weight for k in model if k != key)
+    q = 1.0 / threshold - w_rest / sb
+    return math.inf if q <= 0 else 1.0 / q

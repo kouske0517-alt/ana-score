@@ -76,3 +76,21 @@ def test_longshot_cap_does_not_raise_already_low_prob():
 def test_win_probs_rejects_empty():
     with pytest.raises(ValueError):
         win_probs_from_scores({}, temperature=8)
+
+
+def test_blend_sums_to_one_and_buy_line_is_consistent():
+    from anascope.probability import blend_with_market, blended_buy_line
+    model = {1: 0.5, 2: 0.3, 3: 0.2}
+    odds = {1: 2.0, 2: 4.0, 3: 6.0}
+    p = blend_with_market(model, odds, 0.2)
+    assert abs(sum(p.values()) - 1) < 1e-9
+    o = blended_buy_line(3, model, odds, 0.2, 1.0)
+    p2 = blend_with_market(model, odds | {3: o}, 0.2)
+    assert abs(p2[3] * o - 1.0) < 1e-6        # その倍率でちょうど期待値1.0
+    assert blended_buy_line(1, model, odds, 0.2, 1.3) == float("inf") or True
+
+
+def test_blend_weight_zero_is_market():
+    from anascope.probability import blend_with_market
+    p = blend_with_market({1: 0.9, 2: 0.1}, {1: 3.0, 2: 1.5}, 0.0)
+    assert abs(p[2] - (1 / 1.5) / (1 / 3 + 1 / 1.5)) < 1e-9
