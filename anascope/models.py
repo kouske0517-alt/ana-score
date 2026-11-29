@@ -66,6 +66,7 @@ class OddsSnapshot:
     win: dict[int, Optional[float]] = field(default_factory=dict)        # 馬番 → 単勝
     popularity: dict[int, Optional[int]] = field(default_factory=dict)
     place: dict[int, tuple[Optional[float], Optional[float]]] = field(default_factory=dict)
+    combos: dict[str, dict[tuple, float]] = field(default_factory=dict)   # umaren/wide/sanrenpuku/sanrentan
 
     def label(self) -> str:
         names = {"live": "発売中オッズ", "final": "確定オッズ", "forecast": "予想オッズ", "none": "オッズなし"}

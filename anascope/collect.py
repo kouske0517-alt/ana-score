@@ -17,8 +17,8 @@ def collect_race(race_id: str, at: datetime | None = None) -> dict:
     card = npz.parse_shutuba(sb_html, race_id, sb_at)
     past_html, past_at = nf.fetch_past(race_id)
     past = {h.horse_id: h for h in npz.parse_shutuba_past(past_html)}
-    w, p, o_at = nf.fetch_odds(race_id)
-    odds = npz.parse_odds_api(w, p, o_at)
+    jsons, o_at = nf.fetch_odds(race_id)
+    odds = npz.parse_odds_api(jsons, o_at)
 
     # 過去走が0件の馬だけ全戦歴で「本当に初出走か」を確認する
     career = {}

@@ -60,7 +60,9 @@ def test_horse_results_full_history():
 
 
 def test_odds_api_keeps_kind_and_time():
-    o = parse_odds_api(read("odds1_202605050812.json"), read("odds2_202605050812.json"), "2026-11-29T11:04:20+09:00")
+    names = {1: "win", 2: "place", 4: "umaren", 5: "wide", 7: "sanrenpuku", 8: "sanrentan"}
+    o = parse_odds_api({v: read(f"odds{k}_202605050812.json") for k, v in names.items()}, "2026-11-29T11:04:20+09:00")
+    assert len(o.combos["sanrentan"]) == 4896 and o.combos["wide"][(1, 2)] > 0
     assert o.kind == "live" and o.official_at.startswith("2026-11-29 11:")
     assert len(o.win) == 18 and o.place[1][0] <= o.place[1][1]
     assert "発売中オッズ" in o.label()

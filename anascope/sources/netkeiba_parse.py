@@ -252,8 +252,9 @@ def parse_horse_results(html: str) -> list[dict]:
 
 
 # ---------------------------------------------------------------- オッズ API
-def parse_odds_api(win_json: str, place_json: str | None, fetched_at: str) -> OddsSnapshot:
-    w = json.loads(win_json)
+def parse_odds_api(jsons: dict[str, str], fetched_at: str) -> OddsSnapshot:
+    """jsons: {"win": .., "place": .., "umaren": .., "wide": .., "sanrenpuku": .., "sanrentan": ..}"""
+    w = json.loads(jsons["win"])
     status = w.get("status", "")
     data = w.get("data") or {}
     if not data or not data.get("odds"):
@@ -262,12 +263,24 @@ def parse_odds_api(win_json: str, place_json: str | None, fetched_at: str) -> Od
     snap = OddsSnapshot(kind=kind, status_raw=status, official_at=data.get("official_datetime"),
                         fetched_at=fetched_at)
     for uma, vals in (data["odds"].get("1") or {}).items():
-        snap.win[int(uma)] = _float(vals[0]) if _float(vals[0]) not in (None, 0.0) else None
+        v = _float(vals[0])
+        snap.win[int(uma)] = v if v not in (None, 0.0) else None
         snap.popularity[int(uma)] = _int(vals[2])
-    if place_json:
-        p = json.loads(place_json).get("data") or {}
+    if jsons.get("place"):
+        p = json.loads(jsons["place"]).get("data") or {}
         for uma, vals in ((p.get("odds") or {}).get("2") or {}).items():
             snap.place[int(uma)] = (_float(vals[0]), _float(vals[1]))
+    for name, code in (("umaren", "4"), ("wide", "5"), ("sanrenpuku", "7"), ("sanrentan", "8")):
+        if not jsons.get(name):
+            continue
+        d = json.loads(jsons[name]).get("data") or {}
+        table = {}
+        for key, vals in ((d.get("odds") or {}).get(code) or {}).items():
+            nums = tuple(int(key[i:i + 2]) for i in range(0, len(key), 2))
+            lo = _float(vals[0])
+            if lo:
+                table[nums] = lo  # ワイドは下限オッズを採用（保守的）
+        snap.combos[name] = table
     return snap
 
 
@@ -287,6 +300,8 @@ def parse_result(html: str) -> dict:
             "waku": _int(row.get("枠")), "umaban": _int(row.get("馬番")),
             "name": row.get("馬名", ""), "popularity": _int(row.get("人気")),
             "win_odds": _float(row.get("単勝オッズ")), "last3f": _float(row.get("後3F")),
+            "sex_age": row.get("性齢", ""), "weight_carried": _float(row.get("斤量")),
+            "horse_id": _horse_id((tr.select_one("a[href*='/horse/']") or {}).get("href")),
             "passing": row.get("コーナー通過順", ""), "margin": row.get("着差", ""),
         })
     payouts = {}
@@ -311,8 +326,14 @@ def parse_result(html: str) -> dict:
     pos4 = corner_positions(corners.get("4コーナー", "")) if corners else {}
     for r in rows:
         r["corner4_pos"] = pos4.get(r["umaban"])
+    d1 = s.select_one(".RaceData01")
+    sd = re.search(r"(芝|ダ|障)(\d{3,4})m", d1.get_text(" ", strip=True)) if d1 else None
+    name_el = s.select_one(".RaceName")
+    meta = {"name": name_el.get_text(strip=True) if name_el else "",
+            "surface": sd.group(1) if sd else "", "distance": int(sd.group(2)) if sd else None,
+            "going": _txt(s.select_one(".RaceData01 [class^='Item0']")), "n_runners": len(rows)}
     pace = s.select_one(".RapPace_Title")
-    return {"available": bool(rows), "rows": rows, "payouts": payouts, "laps": laps, "corners": corners,
+    return {"available": bool(rows), "meta": meta, "rows": rows, "payouts": payouts, "laps": laps, "corners": corners,
             "pace": pace.get_text(strip=True) if pace else ""}
 
 
@@ -326,3 +347,46 @@ def corner_positions(text: str) -> dict[int, int]:
             pos[n] = rank
         rank += len(nums)
     return pos
+
+
+# ---------------------------------------------------------------- 血統・種牡馬
+def parse_ped(html: str) -> dict:
+    """血統表から 父・母父 の名前とID。"""
+    s = _soup(html)
+    t = s.select_one("table.blood_table")
+    if not t:
+        return {}
+    rows = t.select("tr")
+    def first_horse(td):
+        a = td.select_one("a[href*='/horse/']") if td else None
+        return (a.get_text(strip=True), _sire_id(a["href"])) if a else ("", None)
+    # 1行目の rowspan 最大セル=父、母側の先頭行(半分の位置)の2列目=母父
+    sire = first_horse(rows[0].select_one("td"))
+    half = rows[len(rows) // 2] if rows else None
+    tds = half.select("td") if half else []
+    bms = first_horse(tds[1]) if len(tds) > 1 else ("", None)
+    return {"sire": sire[0], "sire_id": sire[1], "bms": bms[0], "bms_id": bms[1]}
+
+
+def _sire_id(href: str) -> Optional[str]:
+    m = re.search(r"/horse/(?:ped/|sire/)?([0-9a-z]{10})", href or "")
+    return m.group(1) if m else None
+
+
+def parse_sire_stats(html: str) -> dict:
+    """産駒成績の累計行: 芝/ダの出走・勝利と平均距離。"""
+    s = _soup(html)
+    t = s.select_one("table.nk_tb_common")
+    if not t:
+        return {}
+    for tr in t.select("tr"):
+        tds = [c.get_text(strip=True).replace(",", "") for c in tr.select("td")]
+        # 列: 累計,順位,出走頭数,勝馬頭数,出走回数,勝利回数,重賞(出,勝),特別(出,勝),平場(出,勝),芝(出,勝),ダ(出,勝),勝馬率,EI,賞金,平均距離芝,平均距離ダ,代表馬
+        if tds and tds[0] == "累計" and len(tds) >= 21:
+            num = lambda x: float(x.rstrip("%")) if re.fullmatch(r"[\d.]+%?", x) else None
+            return {
+                "turf_starts": num(tds[12]), "turf_wins": num(tds[13]),
+                "dirt_starts": num(tds[14]), "dirt_wins": num(tds[15]),
+                "avg_dist_turf": num(tds[19]), "avg_dist_dirt": num(tds[20]),
+            }
+    return {}

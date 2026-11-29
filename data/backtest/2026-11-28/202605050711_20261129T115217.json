@@ -1,0 +1,1762 @@
+{
+ "race_id": "202605050711",
+ "evaluated_at": "2026-11-28T15:32:34+09:00",
+ "backtest": true,
+ "card": {
+  "race_id": "202605050711",
+  "date": "2026-11-28",
+  "venue": "東京",
+  "race_no": 11,
+  "name": "キャピタルS",
+  "post_time": "15:25",
+  "surface": "芝",
+  "distance": 1600,
+  "direction": "左",
+  "course_note": "C",
+  "going": "良",
+  "weather": "曇",
+  "class_text": "5回 東京 7日目 サラ系３歳以上 オープン (国際)(特指) 別定 18頭 本賞金:2700,1100,680,410,270万円",
+  "field_size": 18,
+  "entries": [
+   {
+    "horse_id": "2022110114",
+    "name": "シンフォーエバー",
+    "waku": 1,
+    "umaban": 1,
+    "sex_age": "牡4",
+    "weight_carried": 57.0,
+    "jockey": "江田照",
+    "trainer": "栗東 森秀",
+    "body_weight": "518(0)",
+    "scratched": false
+   },
+   {
+    "horse_id": "2020103517",
+    "name": "レッドシュヴェルト",
+    "waku": 1,
+    "umaban": 2,
+    "sex_age": "牡6",
+    "weight_carried": 57.0,
+    "jockey": "ルメール",
+    "trainer": "美浦 尾関",
+    "body_weight": "478(0)",
+    "scratched": false
+   },
+   {
+    "horse_id": "2023105311",
+    "name": "アドマイヤクワッズ",
+    "waku": 2,
+    "umaban": 3,
+    "sex_age": "牡3",
+    "weight_carried": 56.0,
+    "jockey": "バルザロー",
+    "trainer": "栗東 友道",
+    "body_weight": "478(0)",
+    "scratched": false
+   },
+   {
+    "horse_id": "2022104772",
+    "name": "マジックサンズ",
+    "waku": 2,
+    "umaban": 4,
+    "sex_age": "牡4",
+    "weight_carried": 57.0,
+    "jockey": "ムーア",
+    "trainer": "栗東 須貝",
+    "body_weight": "514(-2)",
+    "scratched": false
+   },
+   {
+    "horse_id": "2020103075",
+    "name": "シャンパンカラー",
+    "waku": 3,
+    "umaban": 5,
+    "sex_age": "牡6",
+    "weight_carried": 59.0,
+    "jockey": "戸崎圭",
+    "trainer": "美浦 田中剛",
+    "body_weight": "514(-2)",
+    "scratched": false
+   },
+   {
+    "horse_id": "2020107001",
+    "name": "キョウエイブリッサ",
+    "waku": 3,
+    "umaban": 6,
+    "sex_age": "牡6",
+    "weight_carried": 57.0,
+    "jockey": "津村",
+    "trainer": "美浦 武市",
+    "body_weight": "488(+4)",
+    "scratched": false
+   },
+   {
+    "horse_id": "2022106232",
+    "name": "ウイントワイライト",
+    "waku": 4,
+    "umaban": 7,
+    "sex_age": "牝4",
+    "weight_carried": 55.0,
+    "jockey": "横山典",
+    "trainer": "栗東 西園翔",
+    "body_weight": "462(-2)",
+    "scratched": false
+   },
+   {
+    "horse_id": "2020101813",
+    "name": "クルゼイロドスル",
+    "waku": 4,
+    "umaban": 8,
+    "sex_age": "牡6",
+    "weight_carried": 57.0,
+    "jockey": "荻野極",
+    "trainer": "栗東 高橋忠",
+    "body_weight": "502(+4)",
+    "scratched": false
+   },
+   {
+    "horse_id": "2021102419",
+    "name": "ファインライン",
+    "waku": 5,
+    "umaban": 9,
+    "sex_age": "牡5",
+    "weight_carried": 57.0,
+    "jockey": "丹内",
+    "trainer": "栗東 松永幹",
+    "body_weight": "490(-8)",
+    "scratched": false
+   },
+   {
+    "horse_id": "2021105744",
+    "name": "シュトラウス",
+    "waku": 5,
+    "umaban": 10,
+    "sex_age": "牡5",
+    "weight_carried": 57.0,
+    "jockey": "プーシャン",
+    "trainer": "美浦 武井",
+    "body_weight": "538(前計不)",
+    "scratched": false
+   },
+   {
+    "horse_id": "2022104933",
+    "name": "ディアナザール",
+    "waku": 6,
+    "umaban": 11,
+    "sex_age": "牡4",
+    "weight_carried": 57.0,
+    "jockey": "ビュイック",
+    "trainer": "栗東 斉藤崇",
+    "body_weight": "496(-8)",
+    "scratched": false
+   },
+   {
+    "horse_id": "2021105752",
+    "name": "レディマリオン",
+    "waku": 6,
+    "umaban": 12,
+    "sex_age": "牝5",
+    "weight_carried": 55.0,
+    "jockey": "丸山",
+    "trainer": "栗東 長谷川",
+    "body_weight": "452(0)",
+    "scratched": false
+   },
+   {
+    "horse_id": "2021105283",
+    "name": "ブルーミンデザイン",
+    "waku": 7,
+    "umaban": 13,
+    "sex_age": "牡5",
+    "weight_carried": 57.0,
+    "jockey": "岩田康",
+    "trainer": "栗東 宮本",
+    "body_weight": "496(+4)",
+    "scratched": false
+   },
+   {
+    "horse_id": "2022106691",
+    "name": "エンペラーズソード",
+    "waku": 7,
+    "umaban": 14,
+    "sex_age": "セ4",
+    "weight_carried": 57.0,
+    "jockey": "菅原明",
+    "trainer": "美浦 高木",
+    "body_weight": "506(+6)",
+    "scratched": false
+   },
+   {
+    "horse_id": "2022104814",
+    "name": "ダノンセンチュリー",
+    "waku": 7,
+    "umaban": 15,
+    "sex_age": "牡4",
+    "weight_carried": 57.0,
+    "jockey": "横山和",
+    "trainer": "美浦 宮田",
+    "body_weight": "456(-4)",
+    "scratched": false
+   },
+   {
+    "horse_id": "2023107153",
+    "name": "カヴァレリッツォ",
+    "waku": 8,
+    "umaban": 16,
+    "sex_age": "牡3",
+    "weight_carried": 56.0,
+    "jockey": "マーカンド",
+    "trainer": "栗東 吉岡",
+    "body_weight": "488(+14)",
+    "scratched": false
+   },
+   {
+    "horse_id": "2021100494",
+    "name": "ガロンヌ",
+    "waku": 8,
+    "umaban": 17,
+    "sex_age": "牡5",
+    "weight_carried": 57.0,
+    "jockey": "大野",
+    "trainer": "栗東 上村",
+    "body_weight": "466(0)",
+    "scratched": false
+   },
+   {
+    "horse_id": "2021105926",
+    "name": "レディントン",
+    "waku": 8,
+    "umaban": 18,
+    "sex_age": "セ5",
+    "weight_carried": 57.0,
+    "jockey": "佐々木",
+    "trainer": "栗東 杉山晴",
+    "body_weight": "470(+4)",
+    "scratched": false
+   }
+  ],
+  "fetched_at": "2026-11-29T11:48:33+09:00"
+ },
+ "odds_label": "確定オッズ（公式 2026-11-28 15:32:34 / 取得 2026-11-29T11:48:55+09:00）",
+ "quality": {
+  "ok": true,
+  "blockers": [],
+  "warnings": []
+ },
+ "steps": [
+  {
+   "step": 1,
+   "name": "データ収集",
+   "odds": "確定オッズ（公式 2026-11-28 15:32:34 / 取得 2026-11-29T11:48:55+09:00）",
+   "quality": {
+    "blockers": [],
+    "warnings": [],
+    "ok": true
+   }
+  },
+  {
+   "step": 2,
+   "name": "過去10年の傾向",
+   "data": {
+    "editions": 10,
+    "fav_win": [
+     2,
+     10
+    ],
+    "trio_median_yen": 14465.0,
+    "first3f_median": 34.5,
+    "winner_c4_ratio_mean": 0.407,
+    "top3_rate": {
+     "waku_inner": [
+      12,
+      51,
+      0.235
+     ],
+     "waku_mid": [
+      8,
+      57,
+      0.14
+     ],
+     "waku_outer": [
+      10,
+      50,
+      0.2
+     ],
+     "front": [
+      10,
+      47,
+      0.213
+     ],
+     "mid": [
+      15,
+      58,
+      0.259
+     ],
+     "back": [
+      5,
+      53,
+      0.094
+     ]
+    },
+    "top3_age": {
+     "3": 6,
+     "4": 13,
+     "5": 5,
+     "6": 5,
+     "7": 1
+    },
+    "top3_popularity": {
+     "1": 4,
+     "2": 6,
+     "3": 4,
+     "4": 1,
+     "5": 2,
+     "6": 3,
+     "7": 2,
+     "8": 3,
+     "9": 1,
+     "10": 1,
+     "12": 2,
+     "13": 1
+    },
+    "top3_weight_mean": 56.0,
+    "not_covered": [
+     "血統の傾向",
+     "前走レースの傾向"
+    ],
+    "race_ids": [
+     "202505050711",
+     "202405050711",
+     "202305050711",
+     "202205050711",
+     "202105050711",
+     "202005050811",
+     "201905050711",
+     "201805050711",
+     "201705050711",
+     "201605050711"
+    ],
+    "excluded_other_condition": [],
+    "years_requested": 10
+   }
+  },
+  {
+   "step": 3,
+   "name": "枠",
+   "data": {
+    "1": [
+     "過去の内枠(1-3)3着内率 24%（12/51）"
+    ],
+    "2": [
+     "過去の内枠(1-3)3着内率 24%（12/51）"
+    ],
+    "3": [
+     "過去の内枠(1-3)3着内率 24%（12/51）"
+    ],
+    "4": [
+     "過去の内枠(1-3)3着内率 24%（12/51）"
+    ],
+    "5": [
+     "過去の内枠(1-3)3着内率 24%（12/51）"
+    ],
+    "6": [
+     "過去の内枠(1-3)3着内率 24%（12/51）"
+    ],
+    "7": [
+     "過去の中枠(4-6)3着内率 14%（8/57）"
+    ],
+    "8": [
+     "過去の中枠(4-6)3着内率 14%（8/57）"
+    ],
+    "9": [
+     "過去の中枠(4-6)3着内率 14%（8/57）"
+    ],
+    "10": [
+     "過去の中枠(4-6)3着内率 14%（8/57）"
+    ],
+    "11": [
+     "過去の中枠(4-6)3着内率 14%（8/57）"
+    ],
+    "12": [
+     "過去の中枠(4-6)3着内率 14%（8/57）"
+    ],
+    "13": [
+     "過去の外枠(7-8)3着内率 20%（10/50）"
+    ],
+    "14": [
+     "過去の外枠(7-8)3着内率 20%（10/50）"
+    ],
+    "15": [
+     "過去の外枠(7-8)3着内率 20%（10/50）"
+    ],
+    "16": [
+     "過去の外枠(7-8)3着内率 20%（10/50）"
+    ],
+    "17": [
+     "過去の外枠(7-8)3着内率 20%（10/50）"
+    ],
+    "18": [
+     "過去の外枠(7-8)3着内率 20%（10/50）"
+    ]
+   }
+  },
+  {
+   "step": 4,
+   "name": "血統",
+   "data": {
+    "1": [
+     "父Complexity (米)の産駒データが少ない"
+    ],
+    "2": [
+     "父レッドファルクス: 芝勝率4.4% / ダ勝率6.6%",
+     "産駒平均距離(芝) 1543m"
+    ],
+    "3": [
+     "父リアルスティール: 芝勝率10.2% / ダ勝率9.2%",
+     "産駒平均距離(芝) 1796m"
+    ],
+    "4": [
+     "父キズナ: 芝勝率11.0% / ダ勝率10.7%",
+     "産駒平均距離(芝) 1824m"
+    ],
+    "5": [
+     "父ドゥラメンテ: 芝勝率10.0% / ダ勝率9.5%",
+     "産駒平均距離(芝) 1889m"
+    ],
+    "6": [
+     "父グレーターロンドン: 芝勝率10.5% / ダ勝率12.3%",
+     "産駒平均距離(芝) 1605m"
+    ],
+    "7": [
+     "父レイデオロ: 芝勝率9.8% / ダ勝率7.5%",
+     "産駒平均距離(芝) 1941m"
+    ],
+    "8": [
+     "父„Éē„ā°„ā§„É≥„Éč„Éľ„ÉČ„Éę: 芝勝率9.2% / ダ勝率6.4%",
+     "産駒平均距離(芝) 1328m"
+    ],
+    "9": [
+     "父ファインニードル: 芝勝率9.2% / ダ勝率6.4%",
+     "産駒平均距離(芝) 1328m"
+    ],
+    "10": [
+     "父モーリス: 芝勝率9.9% / ダ勝率8.1%",
+     "産駒平均距離(芝) 1651m"
+    ],
+    "11": [
+     "父ロードカナロア: 芝勝率11.1% / ダ勝率9.1%",
+     "産駒平均距離(芝) 1535m"
+    ],
+    "12": [
+     "父ハービンジャー: 芝勝率7.9% / ダ勝率3.7%",
+     "産駒平均距離(芝) 1890m"
+    ],
+    "13": [
+     "父ロゴタイプ: 芝勝率4.2% / ダ勝率5.7%",
+     "産駒平均距離(芝) 1520m"
+    ],
+    "14": [
+     "父ドレフォン: 芝勝率6.7% / ダ勝率10.2%",
+     "産駒平均距離(芝) 1601m"
+    ],
+    "15": [
+     "父フィエールマン: 芝勝率7.7% / ダ勝率2.2%",
+     "産駒平均距離(芝) 1851m"
+    ],
+    "16": [
+     "父サートゥルナーリア: 芝勝率12.8% / ダ勝率6.6%",
+     "産駒平均距離(芝) 1720m"
+    ],
+    "17": [
+     "父モーリス: 芝勝率9.9% / ダ勝率8.1%",
+     "産駒平均距離(芝) 1651m"
+    ],
+    "18": [
+     "父サトノアラジン: 芝勝率6.3% / ダ勝率6.5%",
+     "産駒平均距離(芝) 1560m"
+    ]
+   }
+  },
+  {
+   "step": 5,
+   "name": "トラックバイアス",
+   "data": {
+    "races": 23,
+    "top3_horses": 69,
+    "in_out": 0.055,
+    "front_back": -0.133,
+    "in_out_label": "フラット",
+    "front_back_label": "前有利",
+    "reliable": true
+   }
+  },
+  {
+   "step": 6,
+   "name": "展開",
+   "data": {
+    "label": "ミドル",
+    "front_favor": 0.0,
+    "favor": "どちらとも言えない",
+    "reason": "逃げ型1頭・先行型含め6頭（脚質判明18/18頭） / 過去10回の勝ち馬の4角位置（前0〜後1）平均0.407 / 過去の前半3F中央値 34.5秒",
+    "reliable": true,
+    "leaders": 1,
+    "front_runners": 6
+   }
+  },
+  {
+   "step": 7,
+   "name": "各馬の評価",
+   "sum_win": 1.0,
+   "sum_place": 3.0,
+   "capped": [
+    1,
+    18
+   ]
+  },
+  {
+   "step": 8,
+   "name": "印と買い方",
+   "pace_used": true
+  }
+ ],
+ "verdict": "勝負",
+ "reasons": [],
+ "ana": {
+  "total": 81.6,
+  "parts": {
+   "波乱度": 18.7,
+   "バイアス合致": 15.6,
+   "コース適性": 17.3,
+   "期待値馬": 30.0
+  },
+  "stake_yen": 3000,
+  "upset_notes": [
+   "過去10回の1番人気 2勝",
+   "3連複配当の中央値 14,465円",
+   "18頭立て",
+   "1番人気の単勝 3.9倍"
+  ]
+ },
+ "trends": {
+  "editions": 10,
+  "fav_win": [
+   2,
+   10
+  ],
+  "trio_median_yen": 14465.0,
+  "first3f_median": 34.5,
+  "winner_c4_ratio_mean": 0.407,
+  "top3_rate": {
+   "waku_inner": [
+    12,
+    51,
+    0.235
+   ],
+   "waku_mid": [
+    8,
+    57,
+    0.14
+   ],
+   "waku_outer": [
+    10,
+    50,
+    0.2
+   ],
+   "front": [
+    10,
+    47,
+    0.213
+   ],
+   "mid": [
+    15,
+    58,
+    0.259
+   ],
+   "back": [
+    5,
+    53,
+    0.094
+   ]
+  },
+  "top3_age": {
+   "3": 6,
+   "4": 13,
+   "5": 5,
+   "6": 5,
+   "7": 1
+  },
+  "top3_popularity": {
+   "1": 4,
+   "2": 6,
+   "3": 4,
+   "4": 1,
+   "5": 2,
+   "6": 3,
+   "7": 2,
+   "8": 3,
+   "9": 1,
+   "10": 1,
+   "12": 2,
+   "13": 1
+  },
+  "top3_weight_mean": 56.0,
+  "not_covered": [
+   "血統の傾向",
+   "前走レースの傾向"
+  ],
+  "race_ids": [
+   "202505050711",
+   "202405050711",
+   "202305050711",
+   "202205050711",
+   "202105050711",
+   "202005050811",
+   "201905050711",
+   "201805050711",
+   "201705050711",
+   "201605050711"
+  ],
+  "excluded_other_condition": [],
+  "years_requested": 10
+ },
+ "bias": {
+  "races": 23,
+  "top3_horses": 69,
+  "in_out": 0.055,
+  "front_back": -0.133,
+  "in_out_label": "フラット",
+  "front_back_label": "前有利",
+  "reliable": true
+ },
+ "pace": {
+  "label": "ミドル",
+  "front_favor": 0.0,
+  "favor": "どちらとも言えない",
+  "reason": "逃げ型1頭・先行型含め6頭（脚質判明18/18頭） / 過去10回の勝ち馬の4角位置（前0〜後1）平均0.407 / 過去の前半3F中央値 34.5秒",
+  "reliable": true,
+  "leaders": 1,
+  "front_runners": 6
+ },
+ "horses": [
+  {
+   "umaban": 1,
+   "waku": 1,
+   "name": "シンフォーエバー",
+   "horse_id": "2022110114",
+   "jockey": "江田照",
+   "sex_age": "牡4",
+   "weight_carried": 57.0,
+   "score": 41.2,
+   "components": {
+    "form": 0.289,
+    "course": 0.377,
+    "frame": 0.637,
+    "blood": null,
+    "bias": 0.511,
+    "pace": 0.5
+   },
+   "missing": [
+    "血統"
+   ],
+   "notes": {
+    "form": [
+     "近5走で3着以内なし"
+    ],
+    "course": [
+     "JRAの同条件(芝ダ・±200m) 14戦"
+    ],
+    "frame": [
+     "過去の内枠(1-3)3着内率 24%（12/51）"
+    ],
+    "blood": [
+     "父Complexity (米)の産駒データが少ない"
+    ],
+    "bias": [
+     "フラット・前有利（23R）"
+    ],
+    "style": "先行（4走）"
+   },
+   "sire": "Complexity (米)",
+   "flags": {
+    "first_surface": false
+   },
+   "recent_top5": false,
+   "overseas_share": 0.0,
+   "thin_reasons": [],
+   "thin": false,
+   "grade": "C",
+   "win_prob": 0.0026948074461059512,
+   "place_prob": 0.008997418071424138,
+   "win_odds": 160.7,
+   "popularity": 16,
+   "ev": 0.433,
+   "buy_line": 482.4,
+   "longshot_capped": true,
+   "mark": ""
+  },
+  {
+   "umaban": 2,
+   "waku": 1,
+   "name": "レッドシュヴェルト",
+   "horse_id": "2020103517",
+   "jockey": "ルメール",
+   "sex_age": "牡6",
+   "weight_carried": 57.0,
+   "score": 66.8,
+   "components": {
+    "form": 0.765,
+    "course": 0.865,
+    "frame": 0.637,
+    "blood": 0.555,
+    "bias": 0.385,
+    "pace": 0.5
+   },
+   "missing": [],
+   "notes": {
+    "form": [
+     "近5走で3着以内1回"
+    ],
+    "course": [
+     "JRAの同条件(芝ダ・±200m) 24戦"
+    ],
+    "frame": [
+     "過去の内枠(1-3)3着内率 24%（12/51）"
+    ],
+    "blood": [
+     "父レッドファルクス: 芝勝率4.4% / ダ勝率6.6%",
+     "産駒平均距離(芝) 1543m"
+    ],
+    "bias": [
+     "フラット・前有利（23R）"
+    ],
+    "style": "追込（5走）"
+   },
+   "sire": "レッドファルクス",
+   "flags": {
+    "first_surface": false
+   },
+   "recent_top5": true,
+   "overseas_share": 0.0,
+   "thin_reasons": [],
+   "thin": false,
+   "grade": "A",
+   "win_prob": 0.06611044504698933,
+   "place_prob": 0.20594098059218566,
+   "win_odds": 26.9,
+   "popularity": 8,
+   "ev": 1.778,
+   "buy_line": 19.7,
+   "longshot_capped": false,
+   "mark": "☆"
+  },
+  {
+   "umaban": 3,
+   "waku": 2,
+   "name": "アドマイヤクワッズ",
+   "horse_id": "2023105311",
+   "jockey": "バルザロー",
+   "sex_age": "牡3",
+   "weight_carried": 56.0,
+   "score": 71.2,
+   "components": {
+    "form": 0.77,
+    "course": 1.0,
+    "frame": 0.637,
+    "blood": 0.634,
+    "bias": 0.52,
+    "pace": 0.5
+   },
+   "missing": [],
+   "notes": {
+    "form": [
+     "近5走で3着以内2回"
+    ],
+    "course": [
+     "JRAの同条件(芝ダ・±200m) 5戦"
+    ],
+    "frame": [
+     "過去の内枠(1-3)3着内率 24%（12/51）"
+    ],
+    "blood": [
+     "父リアルスティール: 芝勝率10.2% / ダ勝率9.2%",
+     "産駒平均距離(芝) 1796m"
+    ],
+    "bias": [
+     "フラット・前有利（23R）"
+    ],
+    "style": "先行（4走）"
+   },
+   "sire": "リアルスティール",
+   "flags": {
+    "first_surface": false
+   },
+   "recent_top5": true,
+   "overseas_share": 0.0,
+   "thin_reasons": [],
+   "thin": false,
+   "grade": "S",
+   "win_prob": 0.11458612839025094,
+   "place_prob": 0.3357889505071512,
+   "win_odds": 5.9,
+   "popularity": 3,
+   "ev": 0.676,
+   "buy_line": 11.3,
+   "longshot_capped": false,
+   "mark": "▲"
+  },
+  {
+   "umaban": 4,
+   "waku": 2,
+   "name": "マジックサンズ",
+   "horse_id": "2022104772",
+   "jockey": "ムーア",
+   "sex_age": "牡4",
+   "weight_carried": 57.0,
+   "score": 67.3,
+   "components": {
+    "form": 0.904,
+    "course": 0.466,
+    "frame": 0.637,
+    "blood": 0.596,
+    "bias": 0.432,
+    "pace": 0.5
+   },
+   "missing": [],
+   "notes": {
+    "form": [
+     "近5走で3着以内なし"
+    ],
+    "course": [
+     "JRAの同条件(芝ダ・±200m) 9戦"
+    ],
+    "frame": [
+     "過去の内枠(1-3)3着内率 24%（12/51）"
+    ],
+    "blood": [
+     "父キズナ: 芝勝率11.0% / ダ勝率10.7%",
+     "産駒平均距離(芝) 1824m"
+    ],
+    "bias": [
+     "フラット・前有利（23R）"
+    ],
+    "style": "差し（5走）"
+   },
+   "sire": "キズナ",
+   "flags": {
+    "first_surface": false
+   },
+   "recent_top5": true,
+   "overseas_share": 0.0,
+   "thin_reasons": [],
+   "thin": false,
+   "grade": "A",
+   "win_prob": 0.07037420242911378,
+   "place_prob": 0.21811113557529008,
+   "win_odds": 3.9,
+   "popularity": 1,
+   "ev": 0.274,
+   "buy_line": 18.5,
+   "longshot_capped": false,
+   "mark": ""
+  },
+  {
+   "umaban": 5,
+   "waku": 3,
+   "name": "シャンパンカラー",
+   "horse_id": "2020103075",
+   "jockey": "戸崎圭",
+   "sex_age": "牡6",
+   "weight_carried": 59.0,
+   "score": 57.1,
+   "components": {
+    "form": 0.657,
+    "course": 0.445,
+    "frame": 0.637,
+    "blood": 0.571,
+    "bias": 0.456,
+    "pace": 0.5
+   },
+   "missing": [],
+   "notes": {
+    "form": [
+     "近5走で3着以内なし"
+    ],
+    "course": [
+     "JRAの同条件(芝ダ・±200m) 16戦"
+    ],
+    "frame": [
+     "過去の内枠(1-3)3着内率 24%（12/51）"
+    ],
+    "blood": [
+     "父ドゥラメンテ: 芝勝率10.0% / ダ勝率9.5%",
+     "産駒平均距離(芝) 1889m"
+    ],
+    "bias": [
+     "フラット・前有利（23R）"
+    ],
+    "style": "差し（5走）"
+   },
+   "sire": "ドゥラメンテ",
+   "flags": {
+    "first_surface": false
+   },
+   "recent_top5": false,
+   "overseas_share": 0.0,
+   "thin_reasons": [],
+   "thin": false,
+   "grade": "B",
+   "win_prob": 0.019664731522576594,
+   "place_prob": 0.06452115360526085,
+   "win_odds": 28.6,
+   "popularity": 10,
+   "ev": 0.562,
+   "buy_line": 66.1,
+   "longshot_capped": false,
+   "mark": ""
+  },
+  {
+   "umaban": 6,
+   "waku": 3,
+   "name": "キョウエイブリッサ",
+   "horse_id": "2020107001",
+   "jockey": "津村",
+   "sex_age": "牡6",
+   "weight_carried": 57.0,
+   "score": 62.6,
+   "components": {
+    "form": 0.716,
+    "course": 0.618,
+    "frame": 0.637,
+    "blood": 0.65,
+    "bias": 0.43,
+    "pace": 0.5
+   },
+   "missing": [],
+   "notes": {
+    "form": [
+     "近5走で3着以内1回"
+    ],
+    "course": [
+     "JRAの同条件(芝ダ・±200m) 21戦"
+    ],
+    "frame": [
+     "過去の内枠(1-3)3着内率 24%（12/51）"
+    ],
+    "blood": [
+     "父グレーターロンドン: 芝勝率10.5% / ダ勝率12.3%",
+     "産駒平均距離(芝) 1605m"
+    ],
+    "bias": [
+     "フラット・前有利（23R）"
+    ],
+    "style": "追込（4走）"
+   },
+   "sire": "グレーターロンドン",
+   "flags": {
+    "first_surface": false
+   },
+   "recent_top5": true,
+   "overseas_share": 0.0,
+   "thin_reasons": [],
+   "thin": false,
+   "grade": "A",
+   "win_prob": 0.0391079884082241,
+   "place_prob": 0.12565337874504712,
+   "win_odds": 37.2,
+   "popularity": 11,
+   "ev": 1.455,
+   "buy_line": 33.2,
+   "longshot_capped": false,
+   "mark": "☆"
+  },
+  {
+   "umaban": 7,
+   "waku": 4,
+   "name": "ウイントワイライト",
+   "horse_id": "2022106232",
+   "jockey": "横山典",
+   "sex_age": "牝4",
+   "weight_carried": 55.0,
+   "score": 62.1,
+   "components": {
+    "form": 0.685,
+    "course": 0.858,
+    "frame": 0.447,
+    "blood": 0.607,
+    "bias": 0.376,
+    "pace": 0.5
+   },
+   "missing": [],
+   "notes": {
+    "form": [
+     "近5走で3着以内1回"
+    ],
+    "course": [
+     "JRAの同条件(芝ダ・±200m) 8戦"
+    ],
+    "frame": [
+     "過去の中枠(4-6)3着内率 14%（8/57）"
+    ],
+    "blood": [
+     "父レイデオロ: 芝勝率9.8% / ダ勝率7.5%",
+     "産駒平均距離(芝) 1941m"
+    ],
+    "bias": [
+     "フラット・前有利（23R）"
+    ],
+    "style": "追込（4走）"
+   },
+   "sire": "レイデオロ",
+   "flags": {
+    "first_surface": false
+   },
+   "recent_top5": true,
+   "overseas_share": 0.0,
+   "thin_reasons": [],
+   "thin": false,
+   "grade": "A",
+   "win_prob": 0.03673855517104371,
+   "place_prob": 0.11834920947099381,
+   "win_odds": 25.5,
+   "popularity": 7,
+   "ev": 0.937,
+   "buy_line": 35.4,
+   "longshot_capped": false,
+   "mark": ""
+  },
+  {
+   "umaban": 8,
+   "waku": 4,
+   "name": "クルゼイロドスル",
+   "horse_id": "2020101813",
+   "jockey": "荻野極",
+   "sex_age": "牡6",
+   "weight_carried": 57.0,
+   "score": 62.1,
+   "components": {
+    "form": 0.791,
+    "course": 0.498,
+    "frame": 0.447,
+    "blood": 0.674,
+    "bias": 0.429,
+    "pace": 0.5
+   },
+   "missing": [],
+   "notes": {
+    "form": [
+     "近5走で3着以内なし"
+    ],
+    "course": [
+     "JRAの同条件(芝ダ・±200m) 24戦"
+    ],
+    "frame": [
+     "過去の中枠(4-6)3着内率 14%（8/57）"
+    ],
+    "blood": [
+     "父„Éē„ā°„ā§„É≥„Éč„Éľ„ÉČ„Éę: 芝勝率9.2% / ダ勝率6.4%",
+     "産駒平均距離(芝) 1328m"
+    ],
+    "bias": [
+     "フラット・前有利（23R）"
+    ],
+    "style": "追込（5走）"
+   },
+   "sire": "„Éē„ā°„ā§„É≥„Éč„Éľ„ÉČ„Éę",
+   "flags": {
+    "first_surface": false
+   },
+   "recent_top5": true,
+   "overseas_share": 0.0,
+   "thin_reasons": [],
+   "thin": false,
+   "grade": "A",
+   "win_prob": 0.03673855517104371,
+   "place_prob": 0.11834920947099382,
+   "win_odds": 91.3,
+   "popularity": 14,
+   "ev": 3.354,
+   "buy_line": 35.4,
+   "longshot_capped": false,
+   "mark": "☆"
+  },
+  {
+   "umaban": 9,
+   "waku": 5,
+   "name": "ファインライン",
+   "horse_id": "2021102419",
+   "jockey": "丹内",
+   "sex_age": "牡5",
+   "weight_carried": 57.0,
+   "score": 63.4,
+   "components": {
+    "form": 0.74,
+    "course": 0.694,
+    "frame": 0.447,
+    "blood": 0.674,
+    "bias": 0.466,
+    "pace": 0.5
+   },
+   "missing": [],
+   "notes": {
+    "form": [
+     "近5走で3着以内1回"
+    ],
+    "course": [
+     "JRAの同条件(芝ダ・±200m) 16戦"
+    ],
+    "frame": [
+     "過去の中枠(4-6)3着内率 14%（8/57）"
+    ],
+    "blood": [
+     "父ファインニードル: 芝勝率9.2% / ダ勝率6.4%",
+     "産駒平均距離(芝) 1328m"
+    ],
+    "bias": [
+     "フラット・前有利（23R）"
+    ],
+    "style": "差し（4走）"
+   },
+   "sire": "ファインニードル",
+   "flags": {
+    "first_surface": false
+   },
+   "recent_top5": true,
+   "overseas_share": 0.0,
+   "thin_reasons": [],
+   "thin": false,
+   "grade": "A",
+   "win_prob": 0.043221011453208794,
+   "place_prob": 0.13823479053767682,
+   "win_odds": 119.2,
+   "popularity": 15,
+   "ev": 5.152,
+   "buy_line": 30.1,
+   "longshot_capped": false,
+   "mark": "☆"
+  },
+  {
+   "umaban": 10,
+   "waku": 5,
+   "name": "シュトラウス",
+   "horse_id": "2021105744",
+   "jockey": "プーシャン",
+   "sex_age": "牡5",
+   "weight_carried": 57.0,
+   "score": 53.6,
+   "components": {
+    "form": 0.441,
+    "course": 0.768,
+    "frame": 0.447,
+    "blood": 0.735,
+    "bias": 0.513,
+    "pace": 0.5
+   },
+   "missing": [],
+   "notes": {
+    "form": [
+     "近5走で3着以内1回"
+    ],
+    "course": [
+     "JRAの同条件(芝ダ・±200m) 9戦"
+    ],
+    "frame": [
+     "過去の中枠(4-6)3着内率 14%（8/57）"
+    ],
+    "blood": [
+     "父モーリス: 芝勝率9.9% / ダ勝率8.1%",
+     "産駒平均距離(芝) 1651m"
+    ],
+    "bias": [
+     "フラット・前有利（23R）"
+    ],
+    "style": "差し（3走）"
+   },
+   "sire": "モーリス",
+   "flags": {
+    "first_surface": false
+   },
+   "recent_top5": true,
+   "overseas_share": 1.0,
+   "thin_reasons": [
+    "近走の100%が海外・地方（JRAと同じ物差しで比べられない）"
+   ],
+   "thin": true,
+   "grade": "B",
+   "win_prob": 0.012696504930151694,
+   "place_prob": 0.04196141313465601,
+   "win_odds": 14.7,
+   "popularity": 6,
+   "ev": 0.187,
+   "buy_line": 102.4,
+   "longshot_capped": false,
+   "mark": ""
+  },
+  {
+   "umaban": 11,
+   "waku": 6,
+   "name": "ディアナザール",
+   "horse_id": "2022104933",
+   "jockey": "ビュイック",
+   "sex_age": "牡4",
+   "weight_carried": 57.0,
+   "score": 74.1,
+   "components": {
+    "form": 0.853,
+    "course": 1.0,
+    "frame": 0.447,
+    "blood": 0.728,
+    "bias": 0.577,
+    "pace": 0.5
+   },
+   "missing": [],
+   "notes": {
+    "form": [
+     "近5走で3着以内3回"
+    ],
+    "course": [
+     "JRAの同条件(芝ダ・±200m) 6戦"
+    ],
+    "frame": [
+     "過去の中枠(4-6)3着内率 14%（8/57）"
+    ],
+    "blood": [
+     "父ロードカナロア: 芝勝率11.1% / ダ勝率9.1%",
+     "産駒平均距離(芝) 1535m"
+    ],
+    "bias": [
+     "フラット・前有利（23R）"
+    ],
+    "style": "先行（5走）"
+   },
+   "sire": "ロードカナロア",
+   "flags": {
+    "first_surface": false
+   },
+   "recent_top5": true,
+   "overseas_share": 0.0,
+   "thin_reasons": [],
+   "thin": false,
+   "grade": "S",
+   "win_prob": 0.16465078117007845,
+   "place_prob": 0.44970038219935615,
+   "win_odds": 7.1,
+   "popularity": 5,
+   "ev": 1.169,
+   "buy_line": 7.9,
+   "longshot_capped": false,
+   "mark": "◎"
+  },
+  {
+   "umaban": 12,
+   "waku": 6,
+   "name": "レディマリオン",
+   "horse_id": "2021105752",
+   "jockey": "丸山",
+   "sex_age": "牝5",
+   "weight_carried": 55.0,
+   "score": 56.5,
+   "components": {
+    "form": 0.52,
+    "course": 0.694,
+    "frame": 0.447,
+    "blood": 0.77,
+    "bias": 0.562,
+    "pace": 0.5
+   },
+   "missing": [],
+   "notes": {
+    "form": [
+     "近5走で3着以内なし"
+    ],
+    "course": [
+     "JRAの同条件(芝ダ・±200m) 17戦"
+    ],
+    "frame": [
+     "過去の中枠(4-6)3着内率 14%（8/57）"
+    ],
+    "blood": [
+     "父ハービンジャー: 芝勝率7.9% / ダ勝率3.7%",
+     "産駒平均距離(芝) 1890m"
+    ],
+    "bias": [
+     "フラット・前有利（23R）"
+    ],
+    "style": "差し（4走）"
+   },
+   "sire": "ハービンジャー",
+   "flags": {
+    "first_surface": false
+   },
+   "recent_top5": false,
+   "overseas_share": 0.0,
+   "thin_reasons": [],
+   "thin": false,
+   "grade": "B",
+   "win_prob": 0.018243826580470197,
+   "place_prob": 0.05994837593687709,
+   "win_odds": 427.9,
+   "popularity": 18,
+   "ev": 7.807,
+   "buy_line": 71.3,
+   "longshot_capped": false,
+   "mark": "☆"
+  },
+  {
+   "umaban": 13,
+   "waku": 7,
+   "name": "ブルーミンデザイン",
+   "horse_id": "2021105283",
+   "jockey": "岩田康",
+   "sex_age": "牡5",
+   "weight_carried": 57.0,
+   "score": 54.7,
+   "components": {
+    "form": 0.494,
+    "course": 0.68,
+    "frame": 0.567,
+    "blood": 0.573,
+    "bias": 0.587,
+    "pace": 0.5
+   },
+   "missing": [],
+   "notes": {
+    "form": [
+     "近5走で3着以内なし"
+    ],
+    "course": [
+     "JRAの同条件(芝ダ・±200m) 16戦"
+    ],
+    "frame": [
+     "過去の外枠(7-8)3着内率 20%（10/50）"
+    ],
+    "blood": [
+     "父ロゴタイプ: 芝勝率4.2% / ダ勝率5.7%",
+     "産駒平均距離(芝) 1520m"
+    ],
+    "bias": [
+     "フラット・前有利（23R）"
+    ],
+    "style": "先行（4走）"
+   },
+   "sire": "ロゴタイプ",
+   "flags": {
+    "first_surface": false
+   },
+   "recent_top5": true,
+   "overseas_share": 0.0,
+   "thin_reasons": [],
+   "thin": false,
+   "grade": "B",
+   "win_prob": 0.014567991416738882,
+   "place_prob": 0.048053470490783366,
+   "win_odds": 87.1,
+   "popularity": 13,
+   "ev": 1.269,
+   "buy_line": 89.2,
+   "longshot_capped": false,
+   "mark": ""
+  },
+  {
+   "umaban": 14,
+   "waku": 7,
+   "name": "エンペラーズソード",
+   "horse_id": "2022106691",
+   "jockey": "菅原明",
+   "sex_age": "セ4",
+   "weight_carried": 57.0,
+   "score": 62.8,
+   "components": {
+    "form": 0.592,
+    "course": 0.917,
+    "frame": 0.567,
+    "blood": 0.576,
+    "bias": 0.648,
+    "pace": 0.5
+   },
+   "missing": [],
+   "notes": {
+    "form": [
+     "近5走で3着以内なし"
+    ],
+    "course": [
+     "JRAの同条件(芝ダ・±200m) 15戦"
+    ],
+    "frame": [
+     "過去の外枠(7-8)3着内率 20%（10/50）"
+    ],
+    "blood": [
+     "父ドレフォン: 芝勝率6.7% / ダ勝率10.2%",
+     "産駒平均距離(芝) 1601m"
+    ],
+    "bias": [
+     "フラット・前有利（23R）"
+    ],
+    "style": "逃げ（4走）"
+   },
+   "sire": "ドレフォン",
+   "flags": {
+    "first_surface": false
+   },
+   "recent_top5": false,
+   "overseas_share": 0.0,
+   "thin_reasons": [],
+   "thin": false,
+   "grade": "A",
+   "win_prob": 0.04009801184824624,
+   "place_prob": 0.1286931343776951,
+   "win_odds": 28.0,
+   "popularity": 9,
+   "ev": 1.123,
+   "buy_line": 32.4,
+   "longshot_capped": false,
+   "mark": ""
+  },
+  {
+   "umaban": 15,
+   "waku": 7,
+   "name": "ダノンセンチュリー",
+   "horse_id": "2022104814",
+   "jockey": "横山和",
+   "sex_age": "牡4",
+   "weight_carried": 57.0,
+   "score": 71.2,
+   "components": {
+    "form": 0.718,
+    "course": 1.0,
+    "frame": 0.567,
+    "blood": 0.875,
+    "bias": 0.558,
+    "pace": 0.5
+   },
+   "missing": [],
+   "notes": {
+    "form": [
+     "近5走で3着以内3回"
+    ],
+    "course": [
+     "JRAの同条件(芝ダ・±200m) 9戦"
+    ],
+    "frame": [
+     "過去の外枠(7-8)3着内率 20%（10/50）"
+    ],
+    "blood": [
+     "父フィエールマン: 芝勝率7.7% / ダ勝率2.2%",
+     "産駒平均距離(芝) 1851m"
+    ],
+    "bias": [
+     "フラット・前有利（23R）"
+    ],
+    "style": "差し（5走）"
+   },
+   "sire": "フィエールマン",
+   "flags": {
+    "first_surface": false
+   },
+   "recent_top5": true,
+   "overseas_share": 0.0,
+   "thin_reasons": [],
+   "thin": false,
+   "grade": "S",
+   "win_prob": 0.11458612839025094,
+   "place_prob": 0.3357889505071512,
+   "win_odds": 4.5,
+   "popularity": 2,
+   "ev": 0.516,
+   "buy_line": 11.3,
+   "longshot_capped": false,
+   "mark": ""
+  },
+  {
+   "umaban": 16,
+   "waku": 8,
+   "name": "カヴァレリッツォ",
+   "horse_id": "2023107153",
+   "jockey": "マーカンド",
+   "sex_age": "牡3",
+   "weight_carried": 56.0,
+   "score": 73.0,
+   "components": {
+    "form": 0.847,
+    "course": 0.781,
+    "frame": 0.567,
+    "blood": 0.833,
+    "bias": 0.594,
+    "pace": 0.5
+   },
+   "missing": [],
+   "notes": {
+    "form": [
+     "近5走で3着以内2回"
+    ],
+    "course": [
+     "JRAの同条件(芝ダ・±200m) 4戦"
+    ],
+    "frame": [
+     "過去の外枠(7-8)3着内率 20%（10/50）"
+    ],
+    "blood": [
+     "父サートゥルナーリア: 芝勝率12.8% / ダ勝率6.6%",
+     "産駒平均距離(芝) 1720m"
+    ],
+    "bias": [
+     "フラット・前有利（23R）"
+    ],
+    "style": "差し（4走）"
+   },
+   "sire": "サートゥルナーリア",
+   "flags": {
+    "first_surface": false
+   },
+   "recent_top5": true,
+   "overseas_share": 0.0,
+   "thin_reasons": [],
+   "thin": false,
+   "grade": "S",
+   "win_prob": 0.1434988115435887,
+   "place_prob": 0.404094992954368,
+   "win_odds": 6.2,
+   "popularity": 4,
+   "ev": 0.89,
+   "buy_line": 9.1,
+   "longshot_capped": false,
+   "mark": "○"
+  },
+  {
+   "umaban": 17,
+   "waku": 8,
+   "name": "ガロンヌ",
+   "horse_id": "2021100494",
+   "jockey": "大野",
+   "sex_age": "牡5",
+   "weight_carried": 57.0,
+   "score": 65.5,
+   "components": {
+    "form": 0.766,
+    "course": 0.634,
+    "frame": 0.567,
+    "blood": 0.735,
+    "bias": 0.486,
+    "pace": 0.5
+   },
+   "missing": [],
+   "notes": {
+    "form": [
+     "近5走で3着以内1回"
+    ],
+    "course": [
+     "JRAの同条件(芝ダ・±200m) 18戦"
+    ],
+    "frame": [
+     "過去の外枠(7-8)3着内率 20%（10/50）"
+    ],
+    "blood": [
+     "父モーリス: 芝勝率9.9% / ダ勝率8.1%",
+     "産駒平均距離(芝) 1651m"
+    ],
+    "bias": [
+     "フラット・前有利（23R）"
+    ],
+    "style": "追込（5走）"
+   },
+   "sire": "モーリス",
+   "flags": {
+    "first_surface": false
+   },
+   "recent_top5": true,
+   "overseas_share": 0.0,
+   "thin_reasons": [],
+   "thin": false,
+   "grade": "A",
+   "win_prob": 0.05619494202190293,
+   "place_prob": 0.17709778799548986,
+   "win_odds": 41.8,
+   "popularity": 12,
+   "ev": 2.349,
+   "buy_line": 23.1,
+   "longshot_capped": false,
+   "mark": "☆"
+  },
+  {
+   "umaban": 18,
+   "waku": 8,
+   "name": "レディントン",
+   "horse_id": "2021105926",
+   "jockey": "佐々木",
+   "sex_age": "セ5",
+   "weight_carried": 57.0,
+   "score": 47.9,
+   "components": {
+    "form": 0.288,
+    "course": 0.68,
+    "frame": 0.567,
+    "blood": 0.671,
+    "bias": 0.625,
+    "pace": 0.5
+   },
+   "missing": [],
+   "notes": {
+    "form": [
+     "近5走で3着以内なし"
+    ],
+    "course": [
+     "JRAの同条件(芝ダ・±200m) 13戦"
+    ],
+    "frame": [
+     "過去の外枠(7-8)3着内率 20%（10/50）"
+    ],
+    "blood": [
+     "父サトノアラジン: 芝勝率6.3% / ダ勝率6.5%",
+     "産駒平均距離(芝) 1560m"
+    ],
+    "bias": [
+     "フラット・前有利（23R）"
+    ],
+    "style": "先行（5走）"
+   },
+   "sire": "サトノアラジン",
+   "flags": {
+    "first_surface": false
+   },
+   "recent_top5": false,
+   "overseas_share": 0.0,
+   "thin_reasons": [],
+   "thin": false,
+   "grade": "C",
+   "win_prob": 0.00622657706001508,
+   "place_prob": 0.020715265827600925,
+   "win_odds": 270.4,
+   "popularity": 17,
+   "ev": 1.684,
+   "buy_line": 208.8,
+   "longshot_capped": true,
+   "mark": "☆"
+  }
+ ],
+ "honmei": 11,
+ "taikou": 16,
+ "ev_horses": [],
+ "dark_horses": [
+  12,
+  9,
+  8,
+  17,
+  2,
+  18,
+  6
+ ],
+ "ev_thin": [],
+ "all_ev": [
+  12,
+  9,
+  8,
+  17,
+  2,
+  18,
+  6
+ ],
+ "danger": [
+  3,
+  4,
+  15
+ ],
+ "tickets": [
+  {
+   "kind": "win",
+   "horses": [
+    9
+   ],
+   "prob": 0.043221011453208794,
+   "odds": 119.2,
+   "ev": 5.15,
+   "stake": 600,
+   "text": "単勝 9"
+  },
+  {
+   "kind": "wide",
+   "horses": [
+    9,
+    11
+   ],
+   "prob": 0.04707714090455234,
+   "odds": 79.1,
+   "ev": 3.72,
+   "stake": 600,
+   "text": "ワイド 9-11"
+  },
+  {
+   "kind": "place",
+   "horses": [
+    9
+   ],
+   "prob": 0.13823479053767682,
+   "odds": 13.1,
+   "ev": 1.81,
+   "stake": 1200,
+   "text": "複勝 9"
+  },
+  {
+   "kind": "umaren",
+   "horses": [
+    9,
+    11
+   ],
+   "prob": 0.015956884327074972,
+   "odds": 411.9,
+   "ev": 6.57,
+   "stake": 200,
+   "text": "馬連 9-11"
+  },
+  {
+   "kind": "sanrenpuku",
+   "horses": [
+    9,
+    11,
+    16
+   ],
+   "prob": 0.009159353103489731,
+   "odds": 665.6,
+   "ev": 6.1,
+   "stake": 100,
+   "text": "3連複 9-11-16"
+  },
+  {
+   "kind": "sanrenpuku",
+   "horses": [
+    3,
+    9,
+    11
+   ],
+   "prob": 0.007045880404600052,
+   "odds": 593.4,
+   "ev": 4.18,
+   "stake": 100,
+   "text": "3連複 3-9-11"
+  },
+  {
+   "kind": "sanrenpuku",
+   "horses": [
+    9,
+    11,
+    15
+   ],
+   "prob": 0.007045880404600052,
+   "odds": 548.9,
+   "ev": 3.87,
+   "stake": 100,
+   "text": "3連複 9-11-15"
+  },
+  {
+   "kind": "sanrenpuku",
+   "horses": [
+    4,
+    9,
+    11
+   ],
+   "prob": 0.004103858290652316,
+   "odds": 460.0,
+   "ev": 1.89,
+   "stake": 100,
+   "text": "3連複 4-9-11"
+  }
+ ]
+}

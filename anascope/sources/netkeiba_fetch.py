@@ -1,6 +1,7 @@
 """netkeiba からの取得。間隔を空け、取得物は生データのまま data/raw に保存する。
 
-オッズは時刻つきで毎回保存（上書きしない）。出馬表・馬柱・戦歴も取得時刻つきで保存する。
+- オッズ・出馬表は時刻つきで毎回保存（上書きしない）
+- 確定済みの過去レース結果・血統は一度取れば再取得しない（キャッシュ）
 """
 from __future__ import annotations
 
@@ -13,6 +14,8 @@ from ..config import DATA_DIR, rules
 from ..models import now_jst
 
 _last = 0.0
+RAW = DATA_DIR / "raw"
+ODDS_TYPES = {1: "win", 2: "place", 4: "umaren", 5: "wide", 7: "sanrenpuku", 8: "sanrentan"}
 
 
 def _get(url: str) -> str:
@@ -21,15 +24,24 @@ def _get(url: str) -> str:
     wait = cfg["min_interval_sec"] - (time.time() - _last)
     if wait > 0:
         time.sleep(wait)
-    r = requests.get(url, headers={"User-Agent": cfg["user_agent"]}, timeout=30)
-    _last = time.time()
+    for attempt in range(4):
+        r = requests.get(url, headers={"User-Agent": cfg["user_agent"]}, timeout=30)
+        _last = time.time()
+        # netkeiba は連続アクセスで不定期に 400/429/5xx を返すので、間隔を広げて再試行
+        if r.status_code in (400, 429) or r.status_code >= 500:
+            time.sleep(3 * (attempt + 1))
+            continue
+        break
     r.raise_for_status()
-    r.encoding = r.apparent_encoding if "db.netkeiba" in url else "utf-8"
+    if "db.netkeiba" in url:
+        r.encoding = r.apparent_encoding
+    else:
+        r.encoding = "utf-8"
     return r.text
 
 
 def _save(rel: str, text: str) -> Path:
-    p = DATA_DIR / "raw" / rel
+    p = RAW / rel
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(text, encoding="utf-8")
     return p
@@ -39,48 +51,71 @@ def stamp() -> str:
     return now_jst().strftime("%Y%m%dT%H%M%S")
 
 
-def fetch_race_list(date: str) -> tuple[str, str]:
-    """date: YYYYMMDD"""
-    html = _get(f"https://race.netkeiba.com/top/race_list_sub.html?kaisai_date={date}")
-    _save(f"{date}/race_list_{stamp()}.html", html)
-    return html, now_jst().isoformat(timespec="seconds")
+def now_iso() -> str:
+    return now_jst().isoformat(timespec="seconds")
+
+
+def cached(url: str, rel_prefix: str, max_age_hours: float | None, valid=lambda t: True) -> str:
+    """rel_prefix_*.html の最新が max_age_hours 以内（None=無期限）かつ valid ならそれを返す。"""
+    p = RAW / rel_prefix
+    files = sorted(p.parent.glob(p.name + "_*")) if p.parent.exists() else []
+    if files:
+        latest = files[-1]
+        fresh = max_age_hours is None or time.time() - latest.stat().st_mtime < max_age_hours * 3600
+        text = latest.read_text(encoding="utf-8")
+        if fresh and valid(text):
+            return text
+    text = _get(url)
+    ext = ".json" if "api_get" in url else ".html"
+    _save(f"{rel_prefix}_{stamp()}{ext}", text)
+    return text
+
+
+# ---------------------------------------------------------------- 当日系（毎回取得）
+def fetch_race_list(date: str, past_ok: bool = False) -> str:
+    """date: YYYYMMDD。past_ok=True なら過去日のキャッシュを無期限に使う。"""
+    url = f"https://race.netkeiba.com/top/race_list_sub.html?kaisai_date={date}"
+    return cached(url, f"lists/{date}/race_list", None if past_ok else 0, lambda t: "RaceList" in t or past_ok)
 
 
 def fetch_shutuba(race_id: str) -> tuple[str, str]:
     html = _get(f"https://race.netkeiba.com/race/shutuba.html?race_id={race_id}")
     _save(f"races/{race_id}/shutuba_{stamp()}.html", html)
-    return html, now_jst().isoformat(timespec="seconds")
+    return html, now_iso()
 
 
-def fetch_past(race_id: str) -> tuple[str, str]:
-    html = _get(f"https://race.netkeiba.com/race/shutuba_past.html?race_id={race_id}")
-    _save(f"races/{race_id}/past_{stamp()}.html", html)
-    return html, now_jst().isoformat(timespec="seconds")
+def fetch_past(race_id: str, max_age_hours: float = 0) -> tuple[str, str]:
+    url = f"https://race.netkeiba.com/race/shutuba_past.html?race_id={race_id}"
+    return cached(url, f"races/{race_id}/past", max_age_hours), now_iso()
 
 
-def fetch_odds(race_id: str) -> tuple[str, str, str]:
-    """(単勝json, 複勝json, 取得時刻)"""
-    base = f"https://race.netkeiba.com/api/api_get_jra_odds.html?race_id={race_id}&action=update&type="
-    w = _get(base + "1")
-    p = _get(base + "2")
-    st = stamp()
-    _save(f"races/{race_id}/odds_win_{st}.json", w)
-    _save(f"races/{race_id}/odds_place_{st}.json", p)
-    return w, p, now_jst().isoformat(timespec="seconds")
+def fetch_odds(race_id: str, types: tuple[int, ...] = (1, 2)) -> tuple[dict[str, str], str]:
+    """{種類名: json文字列}, 取得時刻"""
+    base = "https://race.netkeiba.com/api/api_get_jra_odds.html?race_id={}&type={}&action=update"
+    st, out = stamp(), {}
+    for t in types:
+        txt = _get(base.format(race_id, t))
+        _save(f"races/{race_id}/odds_{ODDS_TYPES[t]}_{st}.json", txt)
+        out[ODDS_TYPES[t]] = txt
+    return out, now_iso()
 
 
+# ---------------------------------------------------------------- キャッシュ系
 def fetch_horse_results(horse_id: str, max_age_hours: float = 72) -> str:
-    """全戦歴。週内はキャッシュを使う（同じ馬を何度も取りに行かない）。"""
-    d = DATA_DIR / "raw" / "horses"
-    cached = sorted(d.glob(f"{horse_id}_*.html")) if d.exists() else []
-    if cached and time.time() - cached[-1].stat().st_mtime < max_age_hours * 3600:
-        return cached[-1].read_text(encoding="utf-8")
-    html = _get(f"https://db.netkeiba.com/horse/result/{horse_id}/")
-    _save(f"horses/{horse_id}_{stamp()}.html", html)
-    return html
+    return cached(f"https://db.netkeiba.com/horse/result/{horse_id}/", f"horses/{horse_id}", max_age_hours)
 
 
-def fetch_result(race_id: str) -> tuple[str, str]:
-    html = _get(f"https://race.netkeiba.com/race/result.html?race_id={race_id}")
-    _save(f"races/{race_id}/result_{stamp()}.html", html)
-    return html, now_jst().isoformat(timespec="seconds")
+def fetch_ped(horse_id: str) -> str:
+    return cached(f"https://db.netkeiba.com/horse/ped/{horse_id}/", f"ped/{horse_id}", None,
+                  lambda t: "blood_table" in t)
+
+
+def fetch_sire(sire_id: str, max_age_hours: float = 24 * 30) -> str:
+    return cached(f"https://db.netkeiba.com/horse/sire/{sire_id}/", f"sire/{sire_id}", max_age_hours)
+
+
+def fetch_result(race_id: str, final: bool = True) -> str:
+    """結果ページ。公開が遅れることがあるので、結果表が無いものはキャッシュしない。"""
+    url = f"https://race.netkeiba.com/race/result.html?race_id={race_id}"
+    return cached(url, f"results/{race_id}/result", None if final else 0,
+                  lambda t: "RaceTable01" in t and "Payout_Detail_Table" in t)

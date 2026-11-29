@@ -15,7 +15,33 @@ def main() -> None:
     c.add_argument("--date", required=True, help="YYYYMMDD")
     c.add_argument("--venue", nargs="*")
     c.add_argument("--race", nargs="*", type=int)
+    ev = sub.add_parser("evaluate", help="手順1〜8で1レースを評価してレポートを出す")
+    ev.add_argument("race_id")
+    ev.add_argument("--no-trends", action="store_true")
+    bt = sub.add_parser("backtest", help="終了済みレースで検証")
+    bt.add_argument("--dates", nargs="*", default=[])
+    bt.add_argument("--race", nargs="*", type=int, default=[11])
+    bt.add_argument("--no-trends", action="store_true")
+    bt.add_argument("--report", action="store_true")
     a = ap.parse_args()
+
+    if a.cmd == "backtest":
+        from . import backtest
+        if a.dates:
+            backtest.run(a.dates, a.race, with_trends=not a.no_trends, log=lambda m: print(m, flush=True))
+        print(backtest.report())
+        return
+
+    if a.cmd == "evaluate":
+        from .pipeline import evaluate_race
+        from .report import render
+        res = evaluate_race(a.race_id, with_trends=not a.no_trends)
+        md = render(res)
+        out = res["_path"].replace(".json", ".md")
+        open(out, "w", encoding="utf-8").write(md)
+        print(md)
+        print(f"\n保存: {out}")
+        return
 
     if a.cmd == "collect":
         for item in collect_day(a.date, a.venue, a.race):

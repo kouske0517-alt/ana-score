@@ -30,3 +30,41 @@ quality:
 fetch:
   min_interval_sec: 1.5
   user_agent: "Mozilla/5.0 (ANA-SCOPE personal research)"
+
+ability:                          # 能力スコア（0-100）の配分。合計1.0
+  weights:
+    form: 0.40                    # 近5走の内容（着差・クラス）
+    course: 0.15                  # コース・距離適性（全戦歴）
+    frame: 0.10                   # 枠（過去10年＋当日バイアス）
+    blood: 0.10                   # 血統（父の芝ダ・距離適性）
+    bias: 0.10                    # 当日バイアスとの合致
+    pace: 0.15                    # 展開との合致
+  neutral: 0.5                    # データが無い要素の値（中立）
+  no_history_form: 0.35           # 初出走馬の近走点（根拠が薄いので中立より低め）
+  grades: {S: 68, A: 58, B: 48}   # 能力スコアがこれ以上で S/A/B、未満は C
+
+marks:
+  dark_horse_min_popularity: 6    # 期待値馬のうち、この人気以下を「穴馬」と呼ぶ
+  danger_max_popularity: 3        # この人気以内で…
+  danger_max_ev: 0.8              # 期待値がこれ未満なら「危険な人気馬」
+
+bets:
+  max_axis: 2
+  max_col2: 5
+  max_col3: 8
+  max_tickets: {勝負: 15, 推奨: 8}
+  min_hit_prob:                   # これ未満の的中確率の買い目は捨てる（Harville法の過大評価対策）
+    win: 0.02
+    place: 0.08
+    wide: 0.03
+    umaren: 0.01
+    sanrenpuku: 0.004
+    sanrentan: 0.0015
+
+trends:
+  years: 10
+  min_level: 6                    # このクラス以上（OP・リステッド・重賞）だけ過去10年を取得
+
+evidence:                         # 「データ上の根拠が薄い」の判定
+  max_overseas_share: 0.6         # 近5走のうち海外・地方の割合がこれ以上
+  max_missing_components: 2       # データなしの要素がこれ以上
