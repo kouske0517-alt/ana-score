@@ -1,0 +1,33 @@
+# 補正ルールの見本（名前が _ で始まるファイルは読み込まれない）。
+# 使うときはこのファイルをコピーして、名前を変えて（例: first_dirt.yaml）保存する。
+# 確認: python -m anascope rules
+
+id: first-dirt-big-or-dirt-blood          # 他と重ならない英数字の名前
+title: 初ダートでも大型馬・ダート血統は割り引きすぎない
+enabled: true                             # false にすると止まる（ファイルは残る）
+added: 2026-11-29
+source:                                   # 必須：動画URL・振り返りレースID など
+  - https://www.youtube.com/watch?v=XXXXXXXXXXX
+  - race:202605050812
+
+when:                                     # すべて満たす馬に効く
+  surface: ダ
+  first_surface: true                     # 今回が初めてのダート（全戦歴で確認）
+  any:                                    # このうちどれか1つ
+    - body_weight_min: 500                # 馬体重500kg以上（発表前は満たさない扱い）
+    - sire_dirt_win_rate_min: 0.09        # 父の産駒のダート勝率9%以上
+
+effect:
+  component_min:
+    course: 0.5                           # コース適性を最低でも中立(0.5)に
+  score_add: 2                            # 能力スコアに +2 点（-15〜+15）
+
+# 条件に使えるもの:
+#   surface, venue, distance_min/max, class_level_min/max（2=新馬・未勝利 … 6=OP 9=G1）,
+#   first_surface, career_runs_max, body_weight_min/max, sex（牡/牝/セ）, age_min/max,
+#   sire, broodmare_sire, sire_turf_win_rate_min, sire_dirt_win_rate_min,
+#   style（逃げ/先行/差し/追込）, waku_min/max, any（どれか1つ）
+# 補正に使えるもの:
+#   score_add（能力スコアに加減）, component_min（要素の下限）, component_add（要素に加減）
+#   要素: form 近走 / course コース適性 / frame 枠 / blood 血統 / bias バイアス / pace 展開
+# オッズ・人気は条件に使えない（能力評価はオッズを見ない決まり）。

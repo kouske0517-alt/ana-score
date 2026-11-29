@@ -24,6 +24,8 @@ def _horse_lines(r: dict, res: dict) -> list[str]:
         f"- 人気とのズレ：AI勝率 {_pct(r['win_prob'])} に対し単勝 {r['win_odds']}倍（{r['popularity']}番人気）"
         f" → 期待値 {r['ev']}",
     ]
+    if r.get("rules_applied"):
+        lines.append("- 補正ルール：" + "／".join(r["rules_applied"]))
     return lines
 
 

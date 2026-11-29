@@ -11,6 +11,7 @@ python -m anascope settle --date 2026-11-29                           # 結果�
 python -m anascope backtest --report                                  # 終了済みレースの検証結果
 python -m anascope site                                               # スマホ画面を site/ に書き出す
 python -m anascope auto --dry-run                                     # 自動実行で今評価されるレースを表示
+python -m anascope rules                                              # 補正ルールの一覧とチェック（--on/--off ID で切り替え）
 python -m pytest -q                                                    # テスト
 ```
 
@@ -22,7 +23,7 @@ python -m pytest -q                                                    # テス�
 - [x] 段階4 記録と成績（精算・回収率・バックテスト）
 - [x] 段階5 スマホ画面（成績・レース一覧・レース詳細。GitHub Pages で公開）
 - [x] 段階6 自動実行（GitHub Actions：発走前に評価 → 夕方に結果取り込み → 画面を更新）
-- [ ] 段階7 ルール追加
+- [x] 段階7 ルール追加（config/custom_rules/ に条件＋補正。オン/オフ・出典つき）
 - [ ] 段階8 発信
 
 ## スマホ画面
@@ -50,3 +51,15 @@ python -m pytest -q                                                    # テス�
 手動で動かすときは GitHub の **Actions → 自動実行 → Run workflow**（`dry-run` なら評価せず対象レースの表示だけ）。
 
 GitHub の定期実行は混雑時に数分〜十数分遅れることがある。そのため評価の時間帯を25分と広めに取っている。
+
+## 補正ルールの追加
+
+動画や振り返りで見つけた「こういう馬は評価を補正する」を、コードを触らずに足せる。
+
+1. `config/custom_rules/_example.yaml` をコピーして、別の名前（例 `first_dirt.yaml`）で保存
+2. `title`・`source`（動画URL・振り返りレースID。必須）・`when`（条件）・`effect`（補正）を書き換える
+3. `python -m anascope rules` で書き間違いがないか確認（GitHub のブラウザ画面で追加・編集してもよい）
+
+- 止めたいときは `enabled: false`（または `python -m anascope rules --off ID`）。ファイルは残るので戻せる
+- 補正が効いた馬は、レポートとスマホ画面の「根拠」に「補正ルール：…」と出る
+- 能力評価はオッズを使わない決まりなので、人気・オッズを条件にしたルールはエラーになる

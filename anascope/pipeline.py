@@ -7,6 +7,7 @@ from dataclasses import asdict
 from datetime import datetime
 
 from . import bets as B
+from . import custom_rules as CR
 from .ana_score import AnaInputs, ana_score
 from .bias import track_bias
 from .classes import today_level
@@ -100,7 +101,7 @@ def evaluate_race(race_id: str, at: datetime | None = None, with_trends: bool = 
     for e in active:
         ped = npz.parse_ped(nf.fetch_ped(e.horse_id))
         stats = npz.parse_sire_stats(nf.fetch_sire(ped["sire_id"])) if ped.get("sire_id") else {}
-        blood[e.umaban] = blood_score(stats, card.surface, card.distance, ped.get("sire", "?")) + (ped,)
+        blood[e.umaban] = blood_score(stats, card.surface, card.distance, ped.get("sire", "?")) + (ped, stats)
     log.append({"step": 4, "name": "血統", "data": {u: v[1] for u, v in blood.items()}})
 
     # ---- 手順5 トラックバイアス --------------------------------------------
@@ -115,6 +116,7 @@ def evaluate_race(race_id: str, at: datetime | None = None, with_trends: bool = 
     # ---- 手順7 各馬の評価（オッズを使わない能力スコア → 勝率 → 期待値）-----
     w = cfg["ability"]["weights"]
     neutral = cfg["ability"]["neutral"]
+    custom = CR.load_rules()          # 段階7：後から追加した補正ルール（config/custom_rules/）
     rows = []
     for e in active:
         hp = past.get(e.horse_id)
@@ -124,14 +126,18 @@ def evaluate_race(race_id: str, at: datetime | None = None, with_trends: bool = 
             f = cfg["ability"]["no_history_form"]
         c, c_notes, flags = course_aptitude(history[e.horse_id], card.venue, card.surface, card.distance)
         bf, bf_notes = bias_fit(st["early_ratio"], e.umaban, n, bias)
-        comps = {"form": f, "course": c, "frame": frame[e.umaban][0], "blood": blood[e.umaban][0],
-                 "bias": bf, "pace": style_fit(st, pace)}
-        score = 100 * sum(w[k] * (neutral if comps[k] is None else comps[k]) for k in COMPONENTS)
+        raw = {"form": f, "course": c, "frame": frame[e.umaban][0], "blood": blood[e.umaban][0],
+               "bias": bf, "pace": style_fit(st, pace)}
+        facts = CR.horse_facts(card=card, entry=e, flags=flags, career_runs=career.get(e.horse_id),
+                               sire_stats=blood[e.umaban][3], ped=blood[e.umaban][2], style=st["style"],
+                               class_level=lv)
+        comps, rule_add, rules_applied = CR.apply(custom, facts, raw, neutral)
+        score = 100 * sum(w[k] * (neutral if comps[k] is None else comps[k]) for k in COMPONENTS) + rule_add
         rows.append({
             "umaban": e.umaban, "waku": e.waku, "name": e.name, "horse_id": e.horse_id, "jockey": e.jockey,
             "sex_age": e.sex_age, "weight_carried": e.weight_carried,
-            "score": round(score, 1), "components": comps,
-            "missing": [JP[k] for k in COMPONENTS if comps[k] is None],
+            "score": round(score, 1), "components": comps, "rules_applied": rules_applied,
+            "missing": [JP[k] for k in COMPONENTS if raw[k] is None],
             "notes": {"form": f_notes, "course": c_notes, "frame": frame[e.umaban][1], "blood": blood[e.umaban][1],
                       "bias": bf_notes, "style": f"{st['style']}（{st['n']}走）"},
             "sire": blood[e.umaban][2].get("sire", hp.sire if hp else ""), "flags": flags,
@@ -168,7 +174,9 @@ def evaluate_race(race_id: str, at: datetime | None = None, with_trends: bool = 
                  buy_line=round(blended_buy_line(u, ability_win, odds.win, mb["model_weight"], thr)
                                 if blended and u not in capped else buy_line(win[u], thr), 1),
                  longshot_capped=u in capped)
-    log.append({"step": 7, "name": "各馬の評価", "market_blend": blended, "sum_win": round(sum(win.values()), 6),
+    log.append({"step": 7, "name": "各馬の評価", "custom_rules": [r.id for r in custom],
+                "rules_applied": {r["umaban"]: r["rules_applied"] for r in rows if r["rules_applied"]},
+                "market_blend": blended, "sum_win": round(sum(win.values()), 6),
                 "sum_place": round(sum(plc.values()), 6), "capped": sorted(capped)})
 
     # ---- 手順8 印と買い方 --------------------------------------------------

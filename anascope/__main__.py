@@ -29,8 +29,27 @@ def main() -> None:
     au.add_argument("--settle", action="store_true")
     au.add_argument("--date", help="--settle の対象日 YYYY-MM-DD（省略時は今日）")
     au.add_argument("--dry-run", action="store_true", help="評価せず、対象レースだけ表示")
+    ru = sub.add_parser("rules", help="補正ルール（config/custom_rules/）の一覧とチェック。--on/--off で切り替え")
+    ru.add_argument("--on", metavar="ID")
+    ru.add_argument("--off", metavar="ID")
     sub.add_parser("site", help="スマホ用の画面（静的HTML）を site/ に書き出す")
     a = ap.parse_args()
+
+    if a.cmd == "rules":
+        from . import custom_rules as CR
+        if a.on or a.off:
+            p = CR.set_enabled(a.on or a.off, bool(a.on))
+            print(f"{'オン' if a.on else 'オフ'}にしました: {p}")
+        try:
+            rs = CR.load_rules(include_disabled=True)
+        except CR.RuleError as e:
+            raise SystemExit(f"ルールにエラーがあります: {e}")
+        if not rs:
+            print("補正ルールはまだありません（見本: config/custom_rules/_example.yaml）")
+        for r in rs:
+            print(f"[{'オン' if r.enabled else 'オフ'}] {r.id}: {r.title}　→ {r.describe_effect()}")
+            print(f"       出典: {', '.join(r.source)}" + (f"　追加: {r.added}" if r.added else ""))
+        return
 
     if a.cmd == "site":
         from .site import build
