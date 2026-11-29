@@ -25,7 +25,14 @@ def main() -> None:
     bt.add_argument("--report", action="store_true")
     st = sub.add_parser("settle", help="評価済みレースの結果を取り込み、記録と回収率を更新")
     st.add_argument("--date", required=True, help="YYYY-MM-DD")
+    sub.add_parser("site", help="スマホ用の画面（静的HTML）を site/ に書き出す")
     a = ap.parse_args()
+
+    if a.cmd == "site":
+        from .site import build
+        out = build()
+        print(f"書き出し: {out / 'index.html'}")
+        return
 
     if a.cmd == "settle":
         import glob, json

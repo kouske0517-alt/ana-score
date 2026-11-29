@@ -8,6 +8,7 @@ python -m anascope collect --date 20261129 --venue 東京 --race 11 12   # 取�
 python -m anascope evaluate 202605050812                              # 手順1〜8で1レースを評価してレポート
 python -m anascope settle --date 2026-11-29                           # 結果を取り込み、記録と回収率を更新
 python -m anascope backtest --report                                  # 終了済みレースの検証結果
+python -m anascope site                                               # スマホ画面を site/ に書き出す
 python -m pytest -q                                                    # テスト
 ```
 
@@ -17,7 +18,18 @@ python -m pytest -q                                                    # テス�
 - [x] 段階2 計算部（勝率正規化・複勝率・期待値・買いライン・穴上限・穴スコア・判定）
 - [x] 段階3 予想手順（能力評価・枠・血統・バイアス・展開・印・買い目）
 - [x] 段階4 記録と成績（精算・回収率・バックテスト）
-- [ ] 段階5 スマホ画面
+- [x] 段階5 スマホ画面（成績・レース一覧・レース詳細。GitHub Pages で公開）
 - [ ] 段階6 自動実行
 - [ ] 段階7 ルール追加
 - [ ] 段階8 発信
+
+## スマホ画面
+
+`data/evaluations/` の評価と `data/records/` の成績から、スマホ向けの HTML を `site/` に書き出す。
+
+- トップ：成績（実戦・バックテストの回収率と的中率）、日付ごとのレース一覧（判定・穴スコア・本命・結果）
+- レース詳細：結論 → 印 → 根拠 → 不安点 → 買いライン → 買い方。同じレースを何度か評価した場合は評価履歴から過去の版も見られる
+
+`main` に push すると GitHub Actions がテスト → 画面の書き出し → GitHub Pages への公開まで行う。
+初回だけ GitHub のリポジトリ設定で **Settings → Pages → Source を「GitHub Actions」** にしておく。
+公開先：https://kouske0517-alt.github.io/ana-score/

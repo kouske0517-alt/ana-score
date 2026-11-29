@@ -42,6 +42,27 @@ def _worries(r: dict) -> list[str]:
     return out
 
 
+def focus_horses(res: dict) -> list[int]:
+    """根拠を出す馬（本命・対抗・期待値馬・穴馬）を重複なしで。"""
+    focus = [res["honmei"]] + ([res["taikou"]] if res.get("taikou") else []) + res["ev_horses"] + res["dark_horses"]
+    return list(dict.fromkeys(focus))
+
+
+def race_worries(res: dict, units) -> list[str]:
+    H = {r["umaban"]: r for r in res["horses"]}
+    out = []
+    for u in units:
+        w = _worries(H[u])
+        if w:
+            out.append(f"{u} {H[u]['name']}：" + "／".join(w))
+    if not (res.get("pace") or {}).get("reliable"):
+        out.append("展開は判定不能（本命の判断には使っていない）")
+    if not (res.get("bias") or {}).get("reliable"):
+        out.append(f"トラックバイアスのサンプルが少ない（{(res.get('bias') or {}).get('races', 0)}R）")
+    out += res["quality"]["warnings"][:8]
+    return out
+
+
 def render(res: dict) -> str:
     c = res["card"]
     head = f"# {c['venue']}{c['race_no']}R {c['name']} {c['surface']}{c['distance']}m（{c['post_time']}発走）"
@@ -80,28 +101,13 @@ def render(res: dict) -> str:
                                    for u in res["danger"]) or "なし"), ""]
 
     L += ["## 根拠"]
-    focus = [res["honmei"]] + ([res["taikou"]] if res.get("taikou") else []) + res["ev_horses"] + res["dark_horses"]
-    seen = set()
-    for u in focus:
-        if u in seen:
-            continue
-        seen.add(u)
+    seen = focus_horses(res)
+    for u in seen:
         L += [f"### {H[u]['mark']}{u} {H[u]['name']}"] + _horse_lines(H[u], res)
     L += [""]
 
-    L += ["## 不安点"]
-    for u in seen:
-        w = _worries(H[u])
-        if w:
-            L += [f"- {u} {H[u]['name']}：" + "／".join(w)]
+    L += ["## 不安点"] + [f"- {w}" for w in race_worries(res, seen)] + [""]
     pace = res.get("pace") or {}
-    if not pace.get("reliable"):
-        L += ["- 展開は判定不能（本命の判断には使っていない）"]
-    if not (res.get("bias") or {}).get("reliable"):
-        L += [f"- トラックバイアスのサンプルが少ない（{(res.get('bias') or {}).get('races', 0)}R）"]
-    for wmsg in res["quality"]["warnings"][:8]:
-        L += [f"- {wmsg}"]
-    L += [""]
 
     L += ["## 買いライン（単勝がこの倍率を超えれば期待値1.3超）", "",
           "| 印 | 馬番 | 馬名 | 評価 | 能力 | 能力のみ勝率 | AI勝率 | AI複勝率 | 単勝 | 期待値 | 買いライン |",
