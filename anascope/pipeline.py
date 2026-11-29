@@ -180,7 +180,8 @@ def evaluate_race(race_id: str, at: datetime | None = None, with_trends: bool = 
     # 本命・対抗・期待値馬・穴馬は重複させない
     dark = [r for r in ev_horses if r["umaban"] not in top2 and (r["popularity"] or 0) >= mk["dark_horse_min_popularity"]]
     ev_only = [r for r in ev_horses if r["umaban"] not in top2 and r not in dark]
-    danger = [r for r in rows if (r["popularity"] or 99) <= mk["danger_max_popularity"] and (r["ev"] or 0) < mk["danger_max_ev"]]
+    danger = [r for r in rows if r["umaban"] not in top2
+              and (r["popularity"] or 99) <= mk["danger_max_popularity"] and (r["ev"] or 0) < mk["danger_max_ev"]]
     for r in rows:
         r["mark"] = marks.get(r["umaban"], "")
 

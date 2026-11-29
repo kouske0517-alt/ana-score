@@ -65,9 +65,13 @@ def render(res: dict) -> str:
     def nm(u):
         r = H[u]
         return f"{r['mark']}{u} {r['name']}（評価{r['grade']}・AI勝率{_pct(r['win_prob'])}・期待値{r['ev']}）"
-    L += [f"- 本命：{nm(res['honmei'])}"]
+    def top(u):
+        r = H[u]
+        note = "" if (r["ev"] or 0) > 1.3 else "　※能力は上位だが期待値1.3以下（人気先行。軸にはしない）" if (r["ev"] or 0) < 1.0 else "　※期待値1.3以下"
+        return nm(u) + note
+    L += [f"- 本命：{top(res['honmei'])}"]
     if res.get("taikou"):
-        L += [f"- 対抗：{nm(res['taikou'])}"]
+        L += [f"- 対抗：{top(res['taikou'])}"]
     L += ["- 期待値馬：" + ("、".join(nm(u) for u in res["ev_horses"]) or "なし")]
     L += ["- 穴馬（期待値で狙う）：" + ("、".join(nm(u) for u in res["dark_horses"]) or "なし")]
     L += ["- 根拠不足（期待値は高く出ているが参考扱い・買わない）：" + ("、".join(
