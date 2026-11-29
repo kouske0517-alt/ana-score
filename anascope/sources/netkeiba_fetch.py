@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+import re
 import time
 from pathlib import Path
 
@@ -33,11 +34,27 @@ def _get(url: str) -> str:
             continue
         break
     r.raise_for_status()
-    if "db.netkeiba" in url:
-        r.encoding = r.apparent_encoding
-    else:
-        r.encoding = "utf-8"
-    return r.text
+    return decode(r.content, r.headers.get("Content-Type", ""))
+
+
+_CHARSET = re.compile(rb"""charset\s*=\s*["']?([A-Za-z0-9_\-]+)""", re.I)
+
+
+def decode(content: bytes, content_type: str = "") -> str:
+    """ページが宣言した文字コードで読む。
+
+    推測（requests の apparent_encoding）は短いページで UTF-8 を Mac Roman と取り違え、
+    馬名・父名が「„Éę„Éľ…」のように化けたので使わない。
+    宣言の優先順：<meta charset> → HTTP ヘッダ → UTF-8 → EUC-JP → CP932（読めたものを採用）。
+    """
+    declared = [m.group(1).decode("ascii") for m in [_CHARSET.search(content[:4096])] if m]
+    declared += [m.group(1).decode("ascii") for m in [_CHARSET.search(content_type.encode("latin-1", "ignore"))] if m]
+    for enc in declared + ["utf-8", "euc-jp", "cp932"]:
+        try:
+            return content.decode(enc)
+        except (LookupError, UnicodeDecodeError):
+            continue
+    return content.decode("utf-8", errors="replace")
 
 
 def _save(rel: str, text: str) -> Path:
