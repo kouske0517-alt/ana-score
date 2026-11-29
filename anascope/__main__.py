@@ -32,6 +32,9 @@ def main() -> None:
     ru = sub.add_parser("rules", help="補正ルール（config/custom_rules/）の一覧とチェック。--on/--off で切り替え")
     ru.add_argument("--on", metavar="ID")
     ru.add_argument("--off", metavar="ID")
+    po = sub.add_parser("post", help="発信用テキスト（人気順位・購入金額なし）を表示")
+    po.add_argument("target", help="race_id（その日の最新の評価）または評価JSONのパス")
+    po.add_argument("--short", action="store_true", help="X 向けだけ")
     sub.add_parser("site", help="スマホ用の画面（静的HTML）を site/ に書き出す")
     a = ap.parse_args()
 
@@ -49,6 +52,21 @@ def main() -> None:
         for r in rs:
             print(f"[{'オン' if r.enabled else 'オフ'}] {r.id}: {r.title}　→ {r.describe_effect()}")
             print(f"       出典: {', '.join(r.source)}" + (f"　追加: {r.added}" if r.added else ""))
+        return
+
+    if a.cmd == "post":
+        import json
+        from pathlib import Path
+        from .config import DATA_DIR
+        from .post import posts
+        p = Path(a.target)
+        if not p.exists():
+            found = sorted((DATA_DIR / "evaluations").glob(f"*/{a.target}_*.json"))
+            if not found:
+                raise SystemExit(f"{a.target} の評価が見つかりません")
+            p = found[-1]
+        out = posts(json.loads(p.read_text(encoding="utf-8")))
+        print(out["short"] if a.short else out["short"] + "\n\n" + "=" * 20 + "\n\n" + out["long"])
         return
 
     if a.cmd == "site":

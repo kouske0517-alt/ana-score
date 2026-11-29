@@ -15,6 +15,7 @@ from pathlib import Path
 from . import records
 from .bets import LABEL
 from .config import DATA_DIR, ROOT
+from .post import posts, x_weight
 from .report import _horse_lines, _pct, focus_horses, race_worries
 
 SITE_DIR = ROOT / "site"
@@ -69,7 +70,32 @@ tr.buy td{font-weight:700}tr.buy td.ev{color:var(--accent)}
 .note{font-size:12px;color:var(--sub);margin:6px 2px}
 .hit{color:var(--go);font-weight:700}
 .versions a{color:var(--accent)}
+textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);
+font-family:inherit;font-size:13px;line-height:1.5;padding:8px;resize:vertical}
+button.copy{margin-top:6px;border:0;border-radius:999px;padding:8px 16px;background:var(--accent);color:#fff;
+font-weight:700;font-size:14px}
 """
+
+COPY_JS = """<script>
+document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){
+var t=document.getElementById(b.dataset.target),label=b.textContent;
+function done(){b.textContent='コピーしました';setTimeout(function(){b.textContent=label},1500)}
+if(navigator.clipboard){navigator.clipboard.writeText(t.value).then(done,function(){t.select();document.execCommand('copy');done()})}
+else{t.select();document.execCommand('copy');done()}})});
+</script>"""
+
+
+def _post_block(res: dict) -> str:
+    p = posts(res)
+    rows = int(p["long"].count("\n") * 0.6) + 4
+    return ('<h2>発信用</h2><div class="card"><div class="slot" style="margin-top:0">X 向け'
+            f'（{x_weight(p["short"])}/280）</div>'
+            f'<textarea id="post-short" rows="9" readonly>{escape(p["short"])}</textarea>'
+            '<button class="copy" data-target="post-short">コピー</button>'
+            '<div class="slot">note・ブログ向け</div>'
+            f'<textarea id="post-long" rows="{min(rows, 18)}" readonly>{escape(p["long"])}</textarea>'
+            '<button class="copy" data-target="post-long">コピー</button>'
+            '<p class="note">人気順位・購入金額は入れていません（仕様）。投稿は自分で行ってください。</p></div>' + COPY_JS)
 
 
 def _page(title: str, body: str, home: str) -> str:
@@ -127,7 +153,7 @@ def render_race(res: dict, versions: list[tuple[str, str]] | None = None, home: 
     B.append(head)
 
     if not res.get("horses"):
-        return _page(_race_title(c), "".join(B), home)
+        return _page(_race_title(c), "".join(B) + _post_block(res), home)
 
     H = {r["umaban"]: r for r in res["horses"]}
 
@@ -194,6 +220,7 @@ def render_race(res: dict, versions: list[tuple[str, str]] | None = None, home: 
         tk = '<div class="meta">買い目なし</div>'
     B.append(f'<h2>買い方</h2><div class="card">{tk}</div>')
 
+    B.append(_post_block(res))
     if versions and len(versions) > 1:
         B.append('<h2>評価履歴</h2><div class="card versions">' + "<br>".join(
             f'<a href="{href}">{escape(t)}</a>' for t, href in versions) + "</div>")
